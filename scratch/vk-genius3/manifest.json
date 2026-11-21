@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "VK Lyrics · Оригинал и Genius",
+  "version": "1.5.0",
+  "description": "Оригинал VK и Genius с аннотациями, караоке-синхронизацией LRCLIB и настройкой шрифта.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "host_permissions": ["https://genius.com/*", "https://lrclib.net/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://vk.ru/*", "https://*.vk.ru/*", "https://vk.com/*", "https://*.vk.com/*"],
+    "js": ["page-track.js"],
+    "world": "MAIN",
+    "run_at": "document_idle",
+    "all_frames": true,
+    "match_about_blank": true
+  }, {
+    "matches": ["https://vk.ru/*", "https://*.vk.ru/*", "https://vk.com/*", "https://*.vk.com/*"],
+    "js": ["shared.js", "sync.js", "content.js"],
+    "css": ["content.css"],
+    "run_at": "document_idle",
+    "all_frames": true,
+    "match_about_blank": true
+  }],
+  "action": { "default_title": "VK Lyrics — инструкция", "default_popup": "popup.html" }
+}

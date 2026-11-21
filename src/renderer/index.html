@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zalupify</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-layout">
+    <!-- Top Custom Titlebar (54px) -->
+    <header class="titlebar" id="titlebar">
+      <!-- Left: App Brand & Navigation -->
+      <div class="titlebar-left">
+        <div class="brand" id="brandBtn" title="Zalupify">
+          <div class="brand-logo-wrap">
+            <svg class="brand-logo" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="url(#gradLogo)" />
+              <path
+                d="M 12 21 C 12 23, 13.5 24, 15.5 24 C 17.5 24, 19 23, 19 21 C 19 19.5, 17.8 18.5, 16 18.5 L 16 10 L 22 8.5 L 22 12 C 22 12.5, 21.5 13, 21 13 C 20.5 13, 20 12.5, 20 12 L 20 10.2 L 17.5 10.8 L 17.5 21"
+                fill="#FFFFFF" />
+              <rect x="6" y="14" width="2" height="7" rx="1" fill="#FFFFFF" opacity="0.9" />
+              <rect x="9.5" y="11" width="2" height="13" rx="1" fill="#FFFFFF" opacity="0.9" />
+              <rect x="23.5" y="12" width="2" height="11" rx="1" fill="#FFFFFF" opacity="0.9" />
+              <defs>
+                <linearGradient id="gradLogo" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3D404E" />
+                  <stop offset="1" stop-color="#22242D" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="playing-glow" id="playingGlow"></div>
+          </div>
+          <span class="brand-text">Zalup<span class="accent-text">ify</span></span>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-controls">
+          <button id="btnReload" class="icon-btn" title="Обновить страницу">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+              <path
+                d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+            </svg>
+        </div>
+      </div>
+
+      <!-- Center: Full Player matching iOS Liquid Glass Design -->
+      <div class="titlebar-center">
+        <div class="full-player-bar" id="fullPlayerBar">
+          <!-- Left: Artwork & Track Metadata & Action Buttons -->
+          <div class="player-left">
+            <div class="player-cover-wrap" id="hudCoverWrap">
+              <img id="hudCover" class="player-cover" src="../../assets/icon.png" alt="Cover">
+              <div class="hud-eq-anim" id="hudEqAnim"><span></span><span></span><span></span></div>
+            </div>
+            <div class="player-meta">
+              <div class="player-title-row">
+                <span id="hudTitle" class="player-title" title="Zalupify">Zalupify</span>
+              </div>
+              <span id="hudArtist" class="player-artist" title="Готов к воспроизведению">Готов к воспроизведению</span>
+            </div>
+            <button id="btnHeart" class="action-btn heart-btn" title="Добавить в мою музыку">
+              <svg id="heartIconEmpty" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <svg id="heartIconFilled" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="#FF2D55">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </button>
+            <button id="btnMix" class="action-btn" title="Микс по треку (Похожие треки)">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+                <circle cx="18" cy="14" r="2.5" />
+              </svg>
+            </button>
+            <button id="btnDislike" class="action-btn" title="Не нравится (Дизлайк)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17" />
+              </svg>
+            </button>
+            <div class="more-menu-container">
+              <button id="btnMore" class="action-btn" title="Ещё">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                  <circle cx="5" cy="12" r="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <circle cx="19" cy="12" r="2" />
+                </svg>
+              </button>
+              <div id="moreDropdown" class="more-dropdown hidden">
+                <button class="more-menu-item" id="menuSnippet">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <span>Открыть сниппет</span>
+                </button>
+                <button class="more-menu-item" id="menuSimilar">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                  </svg>
+                  <span>Показать похожие</span>
+                </button>
+                <button class="more-menu-item" id="menuAlbum">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <span>Открыть альбом</span>
+                </button>
+                <div class="more-menu-divider"></div>
+                <button class="more-menu-item" id="menuCopyLink">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                  <span>Скопировать ссылку</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center: Controls & Scrubber Timeline -->
+          <div class="player-center">
+            <div class="player-controls">
+              <button id="btnShuffle" class="ctrl-icon-btn" title="Перемешать">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path
+                    d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z" />
+                </svg>
+              </button>
+              <button id="btnPrev" class="ctrl-icon-btn" title="Предыдущий трек">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                  <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                </svg>
+              </button>
+              <button id="btnPlayPause" class="ctrl-play-btn" title="Воспроизвести / Пауза">
+                <svg id="playIcon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                </svg>
+              </button>
+              <button id="btnNext" class="ctrl-icon-btn" title="Следующий трек">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                  <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+                </svg>
+              </button>
+              <button id="btnRepeat" class="ctrl-icon-btn" title="Повтор: выключен">
+                <span class="repeat-one-badge" id="repeatOneBadge">1</span>
+                <svg id="repeatIconAll" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" />
+                </svg>
+                <svg id="repeatIconOne" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2h-1v-4h-1v-1h2v5z" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Scrubber timeline -->
+            <div class="player-timeline-row">
+              <span id="hudTimeCurrent" class="time-label">0:00</span>
+              <div class="timeline-bar-wrap" id="hudProgressContainer">
+                <div class="timeline-tooltip" id="timelineTooltip">0:00</div>
+                <div class="timeline-bar-bg">
+                  <div class="timeline-bar-buffer" id="hudProgressBarBuffer"></div>
+                  <div class="timeline-bar-fill" id="hudProgressBar"></div>
+                </div>
+              </div>
+              <span id="hudTimeDuration" class="time-label">0:00</span>
+            </div>
+          </div>
+
+          <!-- Right: Broadcast, Lyrics, Queue, Share, Volume -->
+          <div class="player-right">
+            <button id="btnBroadcast" class="action-btn" title="Транслировать в статус VK">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5.5-8c0-3.03 2.47-5.5 5.5-5.5v2c-1.93 0-3.5 1.57-3.5 3.5s1.57 3.5 3.5 3.5v2c-3.03 0-5.5-2.47-5.5-5.5zm5.5-2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </button>
+            <button id="btnLyrics" class="action-btn" title="Текст песни">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path
+                  d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 4h6v2h-6V7zm0 4h6v2h-6v-2zm-4-4h2v8H8V7zm0 10h10v2H8v-2z" />
+              </svg>
+            </button>
+            <button id="btnQueue" class="action-btn" title="Очередь воспроизведения">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path
+                  d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z" />
+              </svg>
+            </button>
+            <button id="btnShare" class="action-btn" title="Поделиться">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path
+                  d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z" />
+              </svg>
+            </button>
+            <div class="volume-control-wrap">
+              <button id="btnVolumeIcon" class="action-btn volume-btn" title="Громкость">
+                <svg id="volIconHigh" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                  <path
+                    d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                </svg>
+                <svg id="volIconMuted" class="hidden" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                  <path
+                    d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+                </svg>
+              </button>
+              <div class="volume-slider-wrap" id="volSliderWrap">
+                <div class="volume-tooltip" id="volumeTooltip">80%</div>
+                <div class="volume-slider-bg" id="volSliderBg">
+                  <div class="volume-slider-fill" id="volSliderFill" style="width: 80%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Extras & Native Window Controls -->
+      <div class="titlebar-right">
+        <!-- Discord Status Badge -->
+        <div class="discord-badge" id="discordBadge" title="Discord Rich Presence">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path
+              d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.02 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z" />
+          </svg>
+          <span class="status-dot" id="discordDot"></span>
+        </div>
+
+        <!-- Mini-Player Toggle Button -->
+        <button id="btnMiniPlayer" class="icon-btn" title="Компактный мини-плеер">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path
+              d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z" />
+          </svg>
+        </button>
+
+        <!-- Settings Button -->
+        <button id="btnSettings" class="icon-btn" title="Настройки">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path
+              d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+          </svg>
+        </button>
+
+        <div class="window-divider"></div>
+
+        <!-- Native Window Controls -->
+        <button id="btnMinimize" class="win-btn" title="Свернуть">
+          <svg viewBox="0 0 10 10" width="10" height="10">
+            <path d="M 0 5 L 10 5" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+        </button>
+        <button id="btnMaximize" class="win-btn" title="Развернуть">
+          <svg id="maxIcon" viewBox="0 0 10 10" width="10" height="10">
+            <rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+          <svg id="restoreIcon" class="hidden" viewBox="0 0 10 10" width="10" height="10">
+            <rect x="2.5" y="0.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1" />
+            <path d="M 0.5 2.5 L 0.5 9.5 L 7.5 9.5 L 7.5 2.5 Z" fill="#12131A" stroke="currentColor" stroke-width="1" />
+          </svg>
+        </button>
+        <button id="btnClose" class="win-btn close-btn" title="Свернуть в трей">
+          <svg viewBox="0 0 10 10" width="10" height="10">
+            <path d="M 1 1 L 9 9 M 9 1 L 1 9" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content: Embedded VK Webview -->
+    <main class="content-view">
+      <webview id="vkWebview" src="https://vk.com/audios" partition="persist:vk_music"
+        preload="../injected/preload-vk.js"
+        useragent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        allowpopups>
+      </webview>
+
+      <!-- Webview loading spinner indicator -->
+      <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner-ring"></div>
+        <span class="loading-text" id="loadingText">Загрузка Zalupify...</span>
+      </div>
+
+      <!-- Error / Connection Recovery Card -->
+      <div id="errorOverlay" class="error-overlay hidden">
+        <div class="error-card">
+          <div class="error-icon">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="#FF5252">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+            </svg>
+          </div>
+          <h3 class="error-title">Ошибка соединения с VK</h3>
+          <p class="error-desc" id="errorDescription">Не удалось установить соединение (ERR_CONNECTION_RESET)</p>
+          <div class="error-actions">
+            <button id="btnSwitchToCom" class="primary-btn">Загрузить vk.com</button>
+            <button id="btnSwitchToRu" class="secondary-btn">Загрузить vk.ru</button>
+            <button id="btnRetryLoad" class="secondary-btn">Повторить</button>
+          </div>
+          <div class="error-footer">
+            <button id="btnErrorOpenAuth" class="link-btn">🔑 Открыть окно входа в аккаунт</button>
+            <span class="dot-sep">•</span>
+            <button id="btnErrorOpenLogs" class="link-btn">📄 Открыть logs.txt</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Settings Modal Backdrop & Card -->
+    <div id="settingsModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="#0077FF">
+              <path
+                d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+            </svg>
+            <h3>Настройки Zalupify</h3>
+          </div>
+          <button id="btnCloseSettings" class="icon-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="setting-item">
+            <div class="setting-text">
+              <span class="setting-label">Домен сервиса</span>
+              <span class="setting-desc">vk.com рекомендуется для стабильности (международный SSL). vk.ru может
+                требовать сертификат Минцифры.</span>
+            </div>
+            <select id="selDomain" class="setting-select">
+              <option value="vk.com">vk.com (Рекомендуется)</option>
+              <option value="vk.ru">vk.ru</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-text">
+              <span class="setting-label">Сворачивать в трей</span>
+              <span class="setting-desc">При закрытии окна приложение сворачивается в трей, музыка продолжает играть в
+                фоне.</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="chkCloseToTray">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-text">
+              <span class="setting-label">Discord Rich Presence</span>
+              <span class="setting-desc">Показывать текущий трек, автора и прогресс в профиле Discord.</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="chkDiscordRpc">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+
+
+          <div class="setting-item">
+            <div class="setting-text">
+              <span class="setting-label">Глобальные мультимедиа-клавиши</span>
+              <span class="setting-desc">Управлять воспроизведением клавиатурой даже из других программ и игр.</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="chkMediaKeys">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-text">
+              <span class="setting-label">Файл журнала ошибок (logs.txt)</span>
+              <span class="setting-desc">Открыть файл логов для отправки при возникновении неполадок.</span>
+            </div>
+            <button id="btnSettingsOpenLogs" class="secondary-btn">📄 Открыть logs.txt</button>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-text">
+              <span class="setting-label">Очистить кэш / Выйти из аккаунта</span>
+              <span class="setting-desc">Сбросить сессию VK для входа под другим аккаунтом.</span>
+            </div>
+            <button id="btnClearSession" class="danger-btn">Сброс сессии</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <span class="version-tag">Zalupify v1.0.0</span>
+          <button id="btnSaveSettings" class="primary-btn">Сохранить</button>
+        </div>
+      </div>
+    </div>
+    <!-- Toast Notification Pill -->
+    <div id="playerToast" class="player-toast hidden">
+      <span id="playerToastText">Ссылка на трек скопирована</span>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>

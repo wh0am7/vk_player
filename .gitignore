@@ -1,0 +1,26 @@
+# Зависимости Node.js
+node_modules/
+
+# Готовые сборки и упаковщики Electron (electron-builder / electron-packager)
+dist/
+build/
+out/
+release/
+
+# Локальные логи вашего приложения (видны в списке изменений)
+logs.txt
+err.txt
+discord_logs.txt
+*.log
+npm-debug.log*
+
+# Переменные окружения и секреты (токены API, ключи)
+.env
+.env.local
+.env.*.local
+
+# Системные файлы ОС и настройки редакторов
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

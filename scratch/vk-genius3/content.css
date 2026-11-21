@@ -1,0 +1,31 @@
+/* Only native lyric text is hidden. All extension UI styles live in a Shadow DOM. */
+[data-vklg-hidden="true"] { 
+  display: none !important; 
+}
+
+[data-vklg-host] { 
+  display: block !important; 
+  width: 100% !important; 
+  min-width: 0 !important; 
+  box-sizing: border-box !important; 
+  clear: both !important; 
+}
+
+/* Бесшовная аура, плавно пульсирующая от баса */
+.vklg-modal-aura {
+  position: fixed;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(60px) saturate(240%);
+  opacity: 0.45;
+  border-radius: 40px;
+  will-change: transform, opacity, filter;
+  transition: transform 0.08s ease-out, opacity 0.12s ease-out;
+}
+
+.vklg-modal-aura[data-paused="true"] {
+  opacity: 0.18 !important;
+  transform: scale(0.97) !important;
+}

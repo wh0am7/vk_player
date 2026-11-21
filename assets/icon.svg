@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+    <defs>
+      <linearGradient id="vkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2D83EC" />
+        <stop offset="50%" stop-color="#0077FF" />
+        <stop offset="100%" stop-color="#0052CC" />
+      </linearGradient>
+      <linearGradient id="eqGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+        <stop offset="100%" stop-color="#FFFFFF" />
+      </linearGradient>
+    </defs>
+    <rect x="16" y="16" width="224" height="224" rx="56" fill="url(#vkGrad)"/>
+    <rect x="18" y="18" width="220" height="220" rx="54" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+    <rect x="58" y="112" width="14" height="42" rx="7" fill="url(#eqGrad)" />
+    <rect x="78" y="90" width="14" height="86" rx="7" fill="url(#eqGrad)" />
+    <path d="M 112 148 C 112 168, 126 178, 144 178 C 160 178, 172 168, 172 150 C 172 134, 160 124, 144 124 C 134 124, 126 130, 122 138 L 122 84 C 122 78, 126 74, 132 74 L 178 64 C 184 62, 190 67, 190 73 L 190 120 C 190 124, 186 128, 182 128 C 178 128, 174 124, 174 120 L 174 80 L 136 88 L 136 146" fill="#FFFFFF" />
+    <rect x="194" y="98" width="14" height="70" rx="7" fill="url(#eqGrad)" />
+  </svg>

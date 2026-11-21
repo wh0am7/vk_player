@@ -1,0 +1,3385 @@
+/* ==========================================================================
+   VK Music Desktop - Apple iOS 18 "Liquid Glass" Dedicated Music Styling
+   Completely removes all social network clutter, sidebars & offsets
+   into a state-of-the-art Control Center liquid glass music player.
+   ========================================================================== */
+
+/* 1. HIDE ALL SIDEBARS & REDUNDANT SOCIAL CLUTTER (Zero left gap) */
+#layout_sidebar,
+[class*="LayoutWrapper__sidebar"],
+[class*="layout_sidebar"],
+#side_bar,
+#side_bar_inner,
+#side_bar_wrap,
+.side_bar_nav,
+.vkuiSplitCol--side,
+[class*="SplitCol--side"],
+.vkuiSplitLayout__side,
+.vkuiSplitLayout>aside,
+aside,
+aside[class*="SplitCol"],
+.LeftMenu,
+[class*="LeftMenu"],
+[class*="left_menu"],
+nav[aria-label="Основное"],
+nav[aria-label="Основная"],
+[data-testid="sidebar"],
+[data-testid="left-menu"],
+#ads_left,
+#left_blocks,
+.left_block,
+.apps_ads_block,
+.banner_wrap,
+.feed_ad,
+.ads_ad_box,
+[data-ad-block],
+[class*="AdsLeft"],
+[class*="LeftAds"] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0px !important;
+  min-width: 0px !important;
+  max-width: 0px !important;
+  height: 0px !important;
+  margin: 0px !important;
+  padding: 0px !important;
+  flex: 0 0 0px !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+}
+
+/* 2. HIDE TOP HEADER (REPLACED BY OUR TITLEBAR) */
+#page_header,
+#page_header_wrap,
+#page_header_cont,
+#top_nav,
+header.HeaderNav__header,
+[class*="HeaderNav__header"],
+header[class*="HeaderNav"],
+.vkuiEpic__header,
+[data-testid="page_header"] {
+  position: fixed !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  max-height: 1px !important;
+  min-height: 0 !important;
+  opacity: 0.001 !important;
+  display: block !important;
+  visibility: visible !important;
+  z-index: -9999 !important;
+  overflow: hidden !important;
+  clip: rect(0, 1px, 1px, 0) !important;
+}
+
+/* 3. KEEP VK PLAYERS RENDERING OFFSCREEN SO CONTROLS REMAIN FUNCTIONAL */
+[data-testid="AudioPage_PlayerBlock"],
+[data-testid="AudioPlayerBlock_LayoutGroups"],
+.top_audio_player,
+.audio_page_player,
+.audio_page_player_wrap,
+.audio_page_player_placeholder,
+[class*="AudioPlayerSticky"],
+[class*="StickyPlayer"],
+[data-testid="audio_page_player"] {
+  position: fixed !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  max-height: 1px !important;
+  min-height: 0 !important;
+  opacity: 0.001 !important;
+  display: block !important;
+  visibility: visible !important;
+  z-index: -9999 !important;
+  overflow: hidden !important;
+  clip: rect(0, 1px, 1px, 0) !important;
+}
+
+/* 4. HIDE CHAT DOCKS & FLOATING MESSENGER & ADS */
+#chat_onl_wrap,
+.ChatWidget,
+[class*="ChatWidget"],
+#chat_friends,
+.fc_tab,
+.ChatFloatingDock,
+[class*="FloatingDock"],
+.ChatList,
+[class*="ChatList"],
+.FastChat,
+#fc_chat,
+[class*="MessengerFloatingDock"],
+[class*="MessengerDock"],
+[class*="FloatingMessenger"],
+#footer_wrap,
+.footer_wrap,
+.page_footer,
+.audio_ad_active,
+.AudioPlayerAds,
+.audio_ads_block,
+.audio_ad_wrap,
+[class*="AudioAd"],
+[class*="audio_ad"] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 5. ELIMINATE ALL ASYMMETRIC OFFSETS & OVERRIDE CSS VARIABLES */
+:root,
+html,
+body,
+.vkuiAppRoot,
+[class*="vkuiAppRoot"],
+.vkuiSplitLayout,
+[class*="SplitLayout"],
+.vkuiTheme,
+[class*="vkuiTheme"],
+[class*="vkuiConfigProvider"] {
+  --vkui--size_sidebar_width: 0px !important;
+  --vkui--size_sidebar_min_width: 0px !important;
+  --vkui--size_sidebar_max_width: 0px !important;
+  --vkui--size_sidebar_width_regular: 0px !important;
+  --vkui--size_sidebar_width_compact: 0px !important;
+  --vkui--size_sidebar: 0px !important;
+  --left_menu_width: 0px !important;
+  --side_bar_width: 0px !important;
+  --layout_sidebar_width: 0px !important;
+  --layout-sidebar-width: 0px !important;
+  --layout_content_offset: 0px !important;
+  --content_width: 100% !important;
+  --page_width: 100% !important;
+  --vkui--color_accent_themed: #FFFFFF !important;
+  --vkui--color_accent_themed--hover: #FFFFFF !important;
+  --vkui--color_accent_themed--active: #D4D6E0 !important;
+  --vkui--color_background_accent_themed: rgba(255, 255, 255, 0.12) !important;
+  --vkui--color_background_accent_themed--hover: rgba(255, 255, 255, 0.2) !important;
+  --vkui--color_icon_accent_themed: #FFFFFF !important;
+  --vkui--color_text_accent_themed: #FFFFFF !important;
+  --vkui--color_background_content: transparent !important;
+  --vkui--color_background: transparent !important;
+  --vkui--color_background_secondary: rgba(255, 255, 255, 0.05) !important;
+  --vkui--color_background_tertiary: rgba(255, 255, 255, 0.08) !important;
+  --vkui--color_track_background: rgba(255, 255, 255, 0.12) !important;
+  --vkui--color_track_buffer: rgba(255, 255, 255, 0.22) !important;
+  --vkui--color_stroke_accent_themed: rgba(255, 255, 255, 0.25) !important;
+  --accent: #FFFFFF !important;
+  --link_color: #A6AABF !important;
+}
+
+html,
+body {
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(68, 62, 110, 0.28) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(45, 75, 115, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 85%, rgba(60, 45, 95, 0.18) 0%, transparent 60%),
+    radial-gradient(circle at 50% 40%, #161823 0%, #0c0d12 100%) fixed !important;
+  background-color: #0c0d12 !important;
+  color: #FFFFFF !important;
+  overflow-x: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#root,
+.vkuiAppRoot,
+[class*="vkuiAppRoot"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+#vk-app-background-aura {
+  position: fixed !important;
+  inset: -60px !important;
+  width: calc(100vw + 120px) !important;
+  height: calc(100vh + 120px) !important;
+  pointer-events: none !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: blur(85px) saturate(220%) brightness(0.65) !important;
+  opacity: 0.38 !important;
+  z-index: 0 !important;
+  transform: scale(1.08) translateZ(0) !important;
+  will-change: transform, opacity, filter !important;
+  transition: opacity 0.5s ease-out, filter 0.5s ease-out !important;
+}
+
+#vk-app-background-aura[data-paused="true"] {
+  opacity: 0.18 !important;
+  filter: blur(95px) saturate(170%) brightness(0.50) !important;
+}
+
+/* Force SplitLayout & LayoutWrapper to full-width container */
+.vkuiSplitLayout,
+[class*="SplitLayout"],
+.vkuiSplitLayout__inner,
+[class*="SplitLayout__inner"],
+[class*="LayoutWrapper__root"],
+[class*="LayoutWrapper__inner"],
+[class*="LayoutWrapper__body"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Expand all main layout containers to 100% width with 0 left offset */
+#page_layout,
+[class*="LayoutWrapper__inner"],
+[class*="LayoutWrapper__body"],
+#layout_wrapper_root,
+[class*="LayoutWrapper__root"],
+.vkuiSplitCol--main,
+[class*="SplitCol--main"],
+.vkuiSplitLayout__main,
+[class*="SplitLayout__main"],
+.vkuiSplitCol:not(.vkuiSplitCol--side):not([class*="SplitCol--side"]),
+.vkuiSplitCol__in,
+[class*="SplitCol__in"],
+[class*="SplitCol__inner"],
+#page_wrap,
+#wrap1,
+#wrap2,
+#wrap3 {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform: none !important;
+  float: none !important;
+  flex: 1 1 100% !important;
+  grid-column: 1 / -1 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+/* Symmetrical 18px padding on the main content container */
+#page_body,
+[class*="LayoutWrapper__content"],
+#spa_layout_content,
+.wide_column,
+#content,
+.audio_page_layout,
+.AudioPageLayout {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-top: 14px !important;
+  padding-bottom: 30px !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+/* Inner content containers: prevent duplicate padding */
+[class*="LayoutWrapper__content"] [class*="LayoutWrapper__content"],
+[class*="LayoutWrapper__content"] .AudioPage__content,
+[class*="LayoutWrapper__content"] .audio_content,
+[class*="LayoutWrapper__content"] .Catalog,
+#page_body .AudioPage__content,
+#page_body .audio_content,
+#page_body .Catalog,
+.audio_page_layout .audio_content,
+.AudioPageLayout .audio_content,
+.AudioPage__content {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-top: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.Catalog,
+#audios_list {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+/* ==========================================================================
+   Apple iOS 18 "Liquid Glass" Sections (ПОСТОЯННЫЙ ЭФФЕКТ СВЕЧЕНИЯ И ОБЪЕМА)
+   ========================================================================== */
+.CatalogBlock,
+[class*="CatalogBlock"]:not([class*="__"]),
+.CatalogSection,
+[class*="CatalogSection"]:not([class*="__"]):not([class*="items"]):not([class*="Items"]),
+.MusicCatalogBlock,
+[class*="MusicCatalogBlock"],
+.vkuiGroup,
+[class*="vkuiGroup"]:not([class*="__"]),
+.audio_content > .vkuiGroup,
+.audio_page_layout .vkuiGroup,
+[class*="GroupCard"],
+[class*="Group__root"],
+.vkitGroupCard__root,
+.vkitInternalGroupCard,
+[class*="SectionWrapper"]:not([class*="__"]),
+.PageBlock,
+.page_block,
+[data-zalupify-glass="true"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 2 !important;
+
+  /* Постоянный подъем блока */
+  transform: translateY(-1px) !important;
+
+  /* Яркая стеклянная основа */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(20, 24, 38, 0.42) 100%) !important;
+  background-color: rgba(18, 22, 34, 0.38) !important;
+  backdrop-filter: blur(45px) saturate(220%) contrast(105%) !important;
+  -webkit-backdrop-filter: blur(45px) saturate(220%) contrast(105%) !important;
+
+  /* Яркие стеклянные грани */
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 22px !important;
+
+  /* Полный постоянный набор объемных теней без голубого ореола */
+  box-shadow: inset 0 1.5px 2.5px rgba(255, 255, 255, 0.50),
+    0 18px 48px rgba(0, 0, 0, 0.60) !important;
+
+  padding: 16px 20px !important;
+  margin-bottom: 16px !important;
+  box-sizing: border-box !important;
+}
+
+/* При наведении сохраняем тот же максимальный объем */
+.CatalogBlock:hover,
+[class*="CatalogBlock"]:hover,
+.CatalogSection:hover,
+[class*="CatalogSection"]:hover,
+[class*="GroupCard"]:hover,
+.vkuiGroup:hover,
+[class*="SectionWrapper"]:hover {
+  transform: translateY(-1px) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  border-top-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: inset 0 1.5px 2.5px rgba(255, 255, 255, 0.50),
+    0 18px 48px rgba(0, 0, 0, 0.60) !important;
+}
+
+/* Обнуление внутренних контейнеров (ровно один раз) */
+.CatalogBlock .CatalogBlock,
+.CatalogBlock .CatalogSection,
+.CatalogSection .CatalogSection,
+.CatalogBlock [class*="GroupCard"],
+.CatalogBlock [class*="InternalGroup"],
+.CatalogBlock .vkitInternalGroupCard,
+.CatalogBlock .vkuiGroup,
+.CatalogSection .vkuiGroup,
+.CatalogBlock .vkuiHorizontalScroll,
+.CatalogBlock .vkuiHorizontalScroll__in,
+.CatalogBlock .vkuiCardScroll,
+.CatalogBlock .vkuiCardScroll__slider,
+.CatalogBlock [class*="HorizontalScroll"],
+.CatalogBlock [class*="CardScroll"],
+.CatalogBlock [class*="SliderBlock"],
+.CatalogBlock [class*="SectionWrapper"],
+.CatalogSection [class*="GroupCard"],
+.CatalogSection [class*="InternalGroup"],
+.CatalogSection .vkitInternalGroupCard,
+.CatalogSection .vkuiHorizontalScroll,
+.CatalogSection .vkuiHorizontalScroll__in,
+.CatalogSection [class*="HorizontalScroll"],
+.CatalogSection [class*="CardScroll"],
+.CatalogSection [class*="SectionWrapper"],
+.vkuiGroup .vkuiInternalGroup,
+.vkuiGroup .vkitInternalGroupCard,
+.vkuiGroup [class*="InternalGroup"],
+.vkuiGroup [class*="GroupCard"],
+.vkuiGroup .vkuiHorizontalScroll,
+.vkuiGroup [class*="HorizontalScroll"],
+.vkuiGroup__in,
+[class*="vkuiGroup__in"],
+.CatalogBlock__items,
+[class*="CatalogBlock__items"],
+.CatalogSection__items,
+[class*="CatalogSection__items"],
+.vkuiInternalGroup,
+[class*="InternalGroup"],
+.vkitInternalGroupCard,
+[class*="InternalGroupCard"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+/* Tabs: iOS 18 Control Center Pill Capsules */
+.ui_tabs_header,
+.ui_tabs,
+.vkuiInternalTabs,
+[class*="InternalTabs"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  border-bottom: none !important;
+  margin-bottom: 22px !important;
+  padding: 4px 0 !important;
+  background: transparent !important;
+}
+
+.ui_tab,
+.vkuiInternalTabs a,
+[class*="InternalTabs"] a {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  padding: 8px 20px !important;
+  color: #A6AABF !important;
+  font-weight: 500 !important;
+  font-size: 13.5px !important;
+  backdrop-filter: blur(25px) !important;
+  -webkit-backdrop-filter: blur(25px) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  margin-right: 4px !important;
+}
+
+.ui_tab:hover,
+.vkuiInternalTabs a:hover,
+[class*="InternalTabs"] a:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  transform: scale(1.03) !important;
+}
+
+.ui_tab.ui_tab_sel,
+.ui_tabs_header .ui_tab_sel,
+.ui_tabs .ui_tab_sel,
+.vkuiInternalTabs [aria-selected="true"],
+[class*="InternalTabs"] [aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.45), 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Secondary header actions (Upload, Sort, Playlist) */
+.AudioHeaderActions,
+.CatalogSection__headerActions {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.AudioHeaderActions button,
+.CatalogSection__headerActions button,
+.CatalogSection__headerActions a {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 50% !important;
+  width: 34px !important;
+  height: 34px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  backdrop-filter: blur(20px) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.18s ease !important;
+}
+
+.AudioHeaderActions button:hover,
+.CatalogSection__headerActions button:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  transform: scale(1.08) !important;
+}
+
+/* Search Bar: Frosted Liquid Pill */
+.ui_search_input_block,
+[class*="SearchInput"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(30px) !important;
+  -webkit-backdrop-filter: blur(30px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 24px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.2) !important;
+  padding: 3px 16px !important;
+  transition: all 0.2s ease !important;
+  margin-bottom: 24px !important;
+}
+
+.ui_search_input_block:focus-within,
+[class*="SearchInput"]:focus-within {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35), 0 0 16px rgba(255, 255, 255, 0.1) !important;
+}
+
+.ui_search_input_block input,
+[class*="SearchInput"] input {
+  color: #FFFFFF !important;
+}
+
+/* Elevate any search bar, search block, or container containing search focus or dropdown */
+.ui_search_wrap,
+.audio_search_wrap,
+.ui_search,
+.audio_page__search,
+[class*="audio_page__search"],
+[class*="SearchWrap"],
+[class*="Search__wrap"],
+[class*="Catalog__search"],
+.Catalog__search,
+[data-testid="audio_search_input"],
+.ui_search_input_block,
+[class*="SearchInput"],
+.CatalogBlock:has(input),
+.CatalogSection:has(input),
+.MusicCatalogBlock:has(input),
+.vkuiGroup:has(input),
+[class*="CatalogBlock"]:has(input),
+[class*="CatalogSection"]:has(input),
+[class*="vkuiGroup"]:has(input),
+div:has(> .ui_search),
+div:has(> [class*="SearchInput"]),
+div:has(> .ui_search_input_block),
+div:has(> .ui_search_wrap),
+.CatalogBlock:focus-within,
+[class*="CatalogBlock"]:focus-within,
+.CatalogSection:focus-within,
+[class*="CatalogSection"]:focus-within,
+.MusicCatalogBlock:focus-within,
+[class*="MusicCatalogBlock"]:focus-within,
+.vkuiGroup:focus-within,
+[class*="vkuiGroup"]:focus-within,
+.CatalogBlock:has(input:focus),
+.CatalogSection:has(input:focus),
+.CatalogBlock:has([class*="search" i]),
+.CatalogSection:has([class*="search" i]),
+.CatalogBlock:has([class*="Search" i]),
+.CatalogSection:has([class*="Search" i]),
+.CatalogBlock:has([class*="suggest" i]),
+.CatalogSection:has([class*="suggest" i]),
+.CatalogBlock:has([class*="Suggest" i]),
+.CatalogSection:has([class*="Suggest" i]),
+.CatalogBlock:has([class*="dropdown" i]),
+.CatalogSection:has([class*="dropdown" i]),
+.CatalogBlock:has(.ui_search_suggestions),
+.CatalogSection:has(.ui_search_suggestions),
+.CatalogBlock:has([class*="SearchResults"]),
+.CatalogSection:has([class*="SearchResults"]),
+.CatalogBlock:has([class*="Search_results"]),
+div:has(> [class*="SearchSuggestions"]),
+div:has(> [class*="SearchResults"]),
+div:has(> .ui_search_suggestions) {
+  position: relative !important;
+  z-index: 100000 !important;
+  overflow: visible !important;
+}
+
+/* Ensure all search dropdowns, suggestions and popups have a high z-index and are fully visible */
+.ui_search_suggestions,
+[class*="SearchSuggestions"],
+[class*="Search__suggestions"],
+[class*="SearchDropdown"],
+[class*="Search__dropdown"],
+[class*="SearchResults"],
+[class*="SearchResults__dropdown"],
+[class*="SearchPopup"],
+.ui_search_results,
+[class*="Search_results"],
+.ui_search_custom_scroll,
+.ui_search_filters_pane,
+.vkuiPopper,
+[class*="Popper"],
+[class*="popper"],
+[data-vkui-popper],
+[class*="ActionSheet"],
+.vkuiActionSheet {
+  position: absolute !important;
+  z-index: 2000000 !important;
+  overflow: visible !important;
+}
+
+/* Section Headers ("Недавно прослушанные", "Плейлисты"...) */
+.CatalogSection__title,
+.CatalogSectionHeader__title,
+.audio_page__title {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  letter-spacing: -0.2px !important;
+}
+
+.CatalogSection__more,
+.CatalogSectionHeader__more,
+.CatalogSection__headerAction {
+  color: #9DA3BC !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  transition: color 0.15s ease !important;
+}
+
+.CatalogSection__more:hover,
+.CatalogSectionHeader__more:hover {
+  color: #FFFFFF !important;
+}
+
+/* Track Rows: Floating Translucent Liquid Cards */
+.audio_row {
+  border-radius: 12px !important;
+  padding: 8px 14px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid transparent !important;
+  margin-bottom: 4px !important;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.audio_row:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+  transform: translateY(-1px) !important;
+}
+
+.audio_row.audio_row_current,
+.audio_row.audio_row_playing,
+[class*="AudioRow--current"],
+[class*="AudioRow--playing"] {
+  background: rgba(255, 255, 255, 0.13) !important;
+  backdrop-filter: blur(25px) !important;
+  -webkit-backdrop-filter: blur(25px) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35), 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  border-left: 3px solid #FFFFFF !important;
+}
+
+.audio_row__cover,
+.audio_row_current .audio_row__cover,
+.audio_row__cover_back {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Playlists Cards: Liquid Glass Squircles */
+.audio_pl_item2,
+.audio_pl_item,
+[class*="PlaylistItem"],
+[class*="PlaylistCard"] {
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(25px) !important;
+  -webkit-backdrop-filter: blur(25px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 16px !important;
+  padding: 10px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.15), 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.audio_pl_item2:hover,
+.audio_pl_item:hover,
+[class*="PlaylistItem"]:hover,
+[class*="PlaylistCard"]:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  transform: translateY(-3px) scale(1.01) !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35), 0 12px 28px rgba(0, 0, 0, 0.5) !important;
+}
+
+.audio_pl_item2 .audio_pl__cover,
+.CatalogSection__items img {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Musicians & Friends: Natural horizontal row without giant box envelopes */
+.CatalogSection--artists .CatalogSection__items,
+.CatalogSection--friends .CatalogSection__items,
+[class*="artists"] .CatalogSection__items,
+[class*="friends"] .CatalogSection__items,
+.audio_artists_list {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 0 !important;
+}
+
+.CatalogSection--artists .CatalogSection__items>div,
+.CatalogSection--friends .CatalogSection__items>div,
+[class*="artists"] .CatalogSection__items>div,
+[class*="friends"] .CatalogSection__items>div,
+.audio_artists_list>div {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 8px !important;
+}
+
+/* Musicians & Friends Circular Glass Badges */
+.CatalogSection--artists img,
+.audio_artists_list img,
+.CatalogSection--friends img {
+  border-radius: 50% !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.15) !important;
+  transition: transform 0.2s ease !important;
+}
+
+.CatalogSection--artists div:hover img,
+.audio_artists_list div:hover img {
+  transform: scale(1.05) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Context Menus & Lyrics Modals */
+.ui_actions_menu,
+.box_layout,
+.popup_box_container,
+.audio_lyrics_wrap {
+  background: rgba(24, 26, 36, 0.88) !important;
+  backdrop-filter: blur(45px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(45px) saturate(200%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.35), 0 20px 50px rgba(0, 0, 0, 0.7) !important;
+  border-radius: 20px !important;
+  color: #FFFFFF !important;
+  z-index: 100000 !important;
+}
+
+.ui_actions_menu_item {
+  color: #E2E4EB !important;
+  border-radius: 10px !important;
+  transition: background 0.15s ease !important;
+}
+
+.ui_actions_menu_item:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+}
+
+/* Primary buttons inside VK */
+.FlatButton--primary,
+.Button--primary,
+.vkuiButton--mode-primary,
+button.FlatButton {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(20px) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+  border-radius: 12px !important;
+}
+
+.FlatButton--primary:hover,
+.Button--primary:hover,
+.vkuiButton--mode-primary:hover,
+button.FlatButton:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+
+/* Liquid Glass Styling for VK Mix Buttons */
+[data-testid="AudioStreamMix_TogglePlayingAction"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 50% !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+  transition: all 0.18s ease !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  width: 48px !important;
+  height: 48px !important;
+}
+
+[data-testid="AudioStreamMix_TogglePlayingAction"]:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  transform: scale(1.08) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+}
+
+[data-testid="AudioStreamMix_OpenSettingsAction"] {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(20, 24, 38, 0.2) 100%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  color: #FFFFFF !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+[data-testid="AudioStreamMix_OpenSettingsAction"]:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(20, 24, 38, 0.3) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Authentic Apple iOS 18 "Liquid Glass" Modal Card */
+.vkuiModalCardBase,
+[class*="ModalCardBase"],
+.vkuiModalCard,
+[class*="ModalCard"]:not([class*="__overlay"]):not([class*="__container"]):not([class*="__content"]):not([class*="__header"]):not([class*="__actions"]),
+.vkuiModalPage,
+.vkuiModalPage__in-wrap,
+.vkuiModalPage__in,
+[class*="ModalPage__in"],
+[class*="ModalPage"]:not([class*="__overlay"]):not([class*="__content"]):not([class*="__header"]):not([class*="__actions"]),
+[class*="ModalBox"]:not([class*="InternalModalBox"]:has([class*="MusicLyrics"])),
+[class*="InternalModalBox"]:not(:has([class*="MusicLyrics"])),
+div[role="dialog"]:not(.vkuiPopoutWrapper):not(.vkuiModalRoot):not([class*="AudioLyrics"]),
+.box_layout,
+.popup_box_container,
+[data-testid*="MusicAudio_Share"],
+.share_box,
+.audio_upload_box {
+  background: rgba(22, 26, 38, 0.78) !important;
+  background-color: rgba(22, 26, 38, 0.78) !important;
+  backdrop-filter: blur(50px) saturate(220%) contrast(105%) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(220%) contrast(105%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 26px !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.38),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.3),
+    0 28px 80px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 2000000 !important;
+}
+
+/* All internal structural wrappers inside modal card MUST be 100% transparent */
+.vkuiModalCardBase__container,
+.vkuiModalCardBase__header,
+.vkuiModalCardBase__body,
+.vkuiModalCardBase__actions,
+[class*="ModalCardBase__container"],
+[class*="ModalCardBase__header"],
+[class*="ModalCardBase__body"],
+[class*="ModalCardBase__actions"],
+.vkuiModalPage__content,
+[class*="ModalPage__content"],
+.box_body,
+.box_controls {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Circular Glass Close Button & Crisp White Cross (General Modals)
+   ========================================================================== */
+.vkuiModalCardBase:not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) .vkuiModalCardBase__dismiss,
+.vkuiModalCardBase:not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) .vkuiModalCardBase__dismiss button,
+.vkuiModalCardBase:not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) [class*="ModalDismissButton"],
+[class*="ModalCardBase__dismiss"]:not(#vk-unified-lyrics-card *):not([class*="MusicLyrics"] *):not([data-testid*="lyrics"] *),
+.vkuiModalDismissButton:not(#vk-unified-lyrics-card *):not([class*="MusicLyrics"] *):not([data-testid*="lyrics"] *),
+[class*="ModalDismissButton"]:not(#vk-unified-lyrics-card *):not([class*="MusicLyrics"] *):not([data-testid*="lyrics"] *),
+.vkuiModalPage:not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) [class*="dismiss" i],
+.share_box .box_x_button,
+.audio_upload_box .box_x_button,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) button:has(svg.vkuiIcon--cancel_20),
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) button:has(svg.vkuiIcon--cancel_24),
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) button:has(svg[class*="cancel"]),
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) [role="button"]:has(svg.vkuiIcon--cancel_20),
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) [role="button"]:has(svg.vkuiIcon--cancel_24),
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) [role="button"]:has(svg[class*="cancel"]),
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) button[aria-label*="акрыть" i],
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) [role="button"][aria-label*="акрыть" i],
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) button[aria-label*="тмена" i],
+.box_x_button {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(25px) saturate(190%) contrast(110%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(190%) contrast(110%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2),
+    0 6px 18px rgba(0, 0, 0, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  z-index: 1000 !important;
+  outline: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.vkuiModalCardBase:not(#vk-unified-lyrics-card) .vkuiModalCardBase__dismiss:hover,
+.vkuiModalCardBase:not(#vk-unified-lyrics-card) .vkuiModalCardBase__dismiss button:hover,
+.vkuiModalCardBase:not(#vk-unified-lyrics-card) [class*="ModalDismissButton"]:hover,
+[class*="ModalCardBase__dismiss"]:not(#vk-unified-lyrics-card *):not([class*="MusicLyrics"] *):not([data-testid*="lyrics"] *):hover,
+.vkuiModalDismissButton:not(#vk-unified-lyrics-card *):not([class*="MusicLyrics"] *):not([data-testid*="lyrics"] *):hover,
+[class*="ModalDismissButton"]:not(#vk-unified-lyrics-card *):not([class*="MusicLyrics"] *):not([data-testid*="lyrics"] *):hover,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) button:has(svg[class*="cancel"]):hover,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) [role="button"]:has(svg[class*="cancel"]):hover,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) button[aria-label*="акрыть" i]:hover,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not(:has([data-testid*="lyrics"])):not(:has([class*="MusicLyrics"])) [role="button"][aria-label*="акрыть" i]:hover,
+.box_x_button:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.16) 100%) !important;
+  background-color: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.25),
+    0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  transform: scale(1.08) !important;
+}
+
+/* Clear parent wrapper background only when button is nested inside a dismiss wrapper */
+div:has(> .vkuiModalDismissButton),
+div:has(> [class*="ModalDismissButton"]),
+div:has(> button[aria-label*="акрыть" i]),
+.vkuiModalCardBase__dismiss:has(button),
+.vkuiModalCardBase__dismiss:has([role="button"]),
+[class*="ModalCardBase__dismiss"]:has(button),
+[class*="ModalCardBase__dismiss"]:has([role="button"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Playlist Modal: Shift More (•••) and Share (⤤) buttons left so circular close button doesn't overlap them */
+.vkuiModalPage:not(#vk-unified-lyrics-card):not([class*="Lyrics"]):not(:has([data-testid*="lyrics"])) :is(button, [role="button"], .vkuiInternalTappable, .vkuiTappable, [class*="Tappable"], .vkuiIconButton, [class*="IconButton"], .vkuiPanelHeaderButton, [class*="PanelHeaderButton"]):not(.audio_row *):not([class*="AudioRow"] *):not([class*="track"] *):not([class*="Track"] *):not(.ui_actions_menu *):not([class*="ActionSheet"] *):not([class*="ActionsMenu"] *):not([class*="Popover"] *):not([role="menu"] *):not([role="menuitem"] *):not(.vkuiCustomSelectDropdown *):is(:has(svg[class*="more" i]), :has(svg[class*="share" i])),
+div[role="dialog"]:not(#vk-unified-lyrics-card):not([class*="Lyrics"]):not(:has([data-testid*="lyrics"])) :is(button, [role="button"], .vkuiInternalTappable, .vkuiTappable, [class*="Tappable"], .vkuiIconButton, [class*="IconButton"], .vkuiPanelHeaderButton, [class*="PanelHeaderButton"]):not(.audio_row *):not([class*="AudioRow"] *):not([class*="track"] *):not([class*="Track"] *):not(.ui_actions_menu *):not([class*="ActionSheet"] *):not([class*="ActionsMenu"] *):not([class*="Popover"] *):not([role="menu"] *):not([role="menuitem"] *):not(.vkuiCustomSelectDropdown *):is(:has(svg[class*="more" i]), :has(svg[class*="share" i])) {
+  position: relative !important;
+  left: -50px !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  z-index: 10 !important;
+}
+
+/* Ensure all icons and items inside popup menus / action sheets remain strictly unshifted, crisp, and visible */
+.ui_actions_menu,
+.ui_actions_menu *,
+[class*="ActionSheet"],
+[class*="ActionSheet"] *,
+[class*="ActionsMenu"],
+[class*="ActionsMenu"] *,
+[class*="Popover"],
+[class*="Popover"] *,
+[role="menu"],
+[role="menu"] *,
+[role="menuitem"],
+[role="menuitem"] * {
+  left: auto;
+  transform: none;
+}
+
+.ui_actions_menu svg,
+[class*="ActionSheet"] svg,
+[class*="ActionsMenu"] svg,
+[class*="Popover"] svg,
+[role="menu"] svg {
+  position: static !important;
+  left: 0 !important;
+  right: auto !important;
+  transform: none !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+
+/* Force any SVG/path inside close button to be bright white and visible (General Modals) */
+.vkuiModalCardBase:not(#vk-unified-lyrics-card) .vkuiModalCardBase__dismiss svg,
+.vkuiModalCardBase:not(#vk-unified-lyrics-card) .vkuiModalDismissButton svg,
+[class*="ModalCardBase__dismiss"]:not(#vk-unified-lyrics-card *):not([class*="MusicLyrics"] *):not([data-testid*="lyrics"] *) svg,
+[class*="ModalDismissButton"]:not(#vk-unified-lyrics-card *):not([class*="MusicLyrics"] *):not([data-testid*="lyrics"] *) svg,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not([class*="Lyrics"]):not(:has([data-testid*="lyrics"])) button:has(svg[class*="cancel"]) svg,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not([class*="Lyrics"]):not(:has([data-testid*="lyrics"])) [role="button"]:has(svg[class*="cancel"]) svg,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not([class*="Lyrics"]):not(:has([data-testid*="lyrics"])) button[aria-label*="акрыть" i] svg,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not([class*="Lyrics"]):not(:has([data-testid*="lyrics"])) [role="button"][aria-label*="акрыть" i] svg,
+.box_x_button svg,
+.vk-custom-close-cross {
+  fill: #FFFFFF !important;
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+
+.vkuiModalCardBase:not(#vk-unified-lyrics-card) .vkuiModalCardBase__dismiss svg *,
+.vkuiModalCardBase:not(#vk-unified-lyrics-card) .vkuiModalDismissButton svg *,
+[class*="ModalCardBase__dismiss"]:not(#vk-unified-lyrics-card *):not([class*="MusicLyrics"] *):not([data-testid*="lyrics"] *) svg *,
+[class*="ModalDismissButton"]:not(#vk-unified-lyrics-card *):not([class*="MusicLyrics"] *):not([data-testid*="lyrics"] *) svg *,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not([class*="Lyrics"]):not(:has([data-testid*="lyrics"])) button:has(svg[class*="cancel"]) svg *,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not([class*="Lyrics"]):not(:has([data-testid*="lyrics"])) [role="button"]:has(svg[class*="cancel"]) svg *,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not([class*="Lyrics"]):not(:has([data-testid*="lyrics"])) button[aria-label*="акрыть" i] svg *,
+div[role="dialog"]:not(#vk-unified-lyrics-card):not([class*="Lyrics"]):not(:has([data-testid*="lyrics"])) [role="button"][aria-label*="акрыть" i] svg *,
+.box_x_button svg *,
+.vk-custom-close-cross * {
+  fill: #FFFFFF !important;
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Fallback crisp white cross for empty buttons */
+.box_x_button::after,
+.vkuiModalCardBase__dismiss:empty::after,
+.vkuiModalDismissButton:empty::after,
+[class*="ModalDismissButton"]:empty::after {
+  content: '✕' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  color: #FFFFFF !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+  display: block !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ==========================================================================
+   Universal Glass Inputs, Dropdowns, Textareas in all Modals
+   ========================================================================== */
+[role="dialog"] [class*="FormField"],
+[role="dialog"] [class*="CustomSelect"],
+[role="dialog"] [class*="SelectMimicry"],
+.vkuiModalCardBase [class*="FormField"],
+.vkuiModalCardBase [class*="CustomSelect"],
+.vkuiModalCardBase [class*="SelectMimicry"],
+.vkuiModalPage [class*="FormField"],
+.vkuiModalPage [class*="CustomSelect"],
+.vkuiModalPage [class*="SelectMimicry"],
+.share_box .share_audio_link,
+.share_box .share_link_input_wrap {
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  color: #FFFFFF !important;
+  font-size: 14px !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Standalone inputs / textareas (if not wrapped in FormField) */
+[role="dialog"] input:not([type="radio"]):not([type="checkbox"]):not([class*="FormField"] *),
+[role="dialog"] textarea:not([class*="FormField"] *),
+.vkuiModalCardBase input:not([type="radio"]):not([type="checkbox"]):not([class*="FormField"] *),
+.vkuiModalCardBase textarea:not([class*="FormField"] *),
+.share_box input[type="text"],
+.share_box textarea,
+.box_body input[type="text"],
+.box_body textarea {
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  color: #FFFFFF !important;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+}
+
+/* Glass Hover */
+[role="dialog"] [class*="FormField"]:hover,
+.vkuiModalCardBase [class*="FormField"]:hover,
+.vkuiModalPage [class*="FormField"]:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Glass Focus (Apple Vibrant Blue Glow) */
+[role="dialog"] [class*="FormField"]:focus-within,
+.vkuiModalCardBase [class*="FormField"]:focus-within,
+.vkuiModalPage [class*="FormField"]:focus-within {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(10, 132, 255, 0.8) !important;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
+  outline: none !important;
+}
+
+/* Clear grey/brown internal backgrounds that VK places inside FormField */
+[role="dialog"] [class*="FormField__border"],
+[role="dialog"] [class*="FormField"] [class*="border"],
+[role="dialog"] [class*="Input__el"],
+[role="dialog"] [class*="Textarea__el"],
+[role="dialog"] [class*="Select__el"],
+[role="dialog"] [class*="CustomSelect__input"],
+[role="dialog"] [class*="CustomSelect__container"],
+[role="dialog"] [class*="CustomSelectInput"],
+[role="dialog"] [class*="SelectMimicry"],
+[role="dialog"] [class*="FormField"] input,
+[role="dialog"] [class*="FormField"] textarea,
+.vkuiModalCardBase [class*="FormField__border"],
+.vkuiModalCardBase [class*="FormField"] [class*="border"],
+.vkuiModalCardBase [class*="FormField"] input,
+.vkuiModalCardBase [class*="FormField"] textarea,
+.vkuiModalPage [class*="FormField__border"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+}
+
+/* Typography & Placeholders inside fields */
+[role="dialog"] input,
+[role="dialog"] textarea,
+[role="dialog"] [class*="title"],
+[role="dialog"] [class*="placeholder"],
+.vkuiModalCardBase input,
+.vkuiModalCardBase textarea {
+  color: #FFFFFF !important;
+}
+
+[role="dialog"] input::placeholder,
+[role="dialog"] textarea::placeholder,
+[role="dialog"] [class*="placeholder"] {
+  color: #8E93A6 !important;
+}
+
+/* Icons inside input fields (Chevron down, Copy icon, Smiley face) */
+[role="dialog"] [class*="FormField"] svg,
+[role="dialog"] [class*="Input"] svg,
+[role="dialog"] [class*="Textarea"] svg,
+[role="dialog"] [class*="Select"] svg,
+[role="dialog"] [class*="after"] svg,
+[role="dialog"] [class*="Icon"] svg {
+  color: rgba(255, 255, 255, 0.75) !important;
+  fill: currentColor !important;
+  transition: all 0.15s ease !important;
+}
+
+[role="dialog"] [class*="FormField"]:hover svg,
+[role="dialog"] [class*="after"]:hover svg {
+  color: #FFFFFF !important;
+  transform: scale(1.05) !important;
+}
+
+/* CustomSelect Dropdown List */
+.vkuiCustomSelectDropdown,
+[class*="CustomSelectDropdown"],
+[class*="CustomSelect__dropdown"],
+div[class*="SelectDropdown"] {
+  background: rgba(22, 26, 38, 0.94) !important;
+  background-color: rgba(22, 26, 38, 0.94) !important;
+  backdrop-filter: blur(40px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6) !important;
+  color: #FFFFFF !important;
+  overflow: hidden !important;
+  z-index: 100020 !important;
+}
+
+.vkuiCustomSelectDropdown [class*="CustomSelectOption"],
+[class*="CustomSelectDropdown"] [class*="Option"] {
+  color: #FFFFFF !important;
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  transition: background 0.15s ease !important;
+}
+
+.vkuiCustomSelectDropdown [class*="CustomSelectOption"]:hover,
+[class*="CustomSelectDropdown"] [class*="Option"]:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ==========================================================================
+   Primary Action Button ("Отправить")
+   ========================================================================== */
+[role="dialog"] [class*="actions"] button,
+[role="dialog"] button[type="submit"],
+[role="dialog"] .vkuiButton--mode-primary,
+[role="dialog"] [class*="Button--mode-primary"],
+[role="dialog"] [class*="Button--appearance-accent"],
+.vkuiModalCardBase [class*="actions"] button,
+.vkuiModalCardBase button[type="submit"],
+.vkuiModalCardBase .vkuiButton--mode-primary,
+.vkuiModalPage [class*="actions"] button,
+.box_controls .FlatButton--primary,
+.box_controls button.FlatButton:last-child {
+  background: linear-gradient(180deg, #0A84FF 0%, #0071E3 100%) !important;
+  background-color: #0A84FF !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 4px 16px rgba(10, 132, 255, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  cursor: pointer !important;
+  padding: 10px 24px !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  opacity: 1 !important;
+}
+
+[role="dialog"] [class*="actions"] button:hover:not(:disabled):not([class*="disabled"]),
+[role="dialog"] button[type="submit"]:hover:not(:disabled):not([class*="disabled"]),
+[role="dialog"] .vkuiButton--mode-primary:hover:not(:disabled):not([class*="disabled"]),
+[role="dialog"] [class*="Button--mode-primary"]:hover:not(:disabled):not([class*="disabled"]) {
+  background: linear-gradient(180deg, #2491FF 0%, #0077ED 100%) !important;
+  box-shadow: 0 6px 20px rgba(10, 132, 255, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
+
+[role="dialog"] [class*="actions"] button:active:not(:disabled):not([class*="disabled"]),
+[role="dialog"] button[type="submit"]:active:not(:disabled):not([class*="disabled"]) {
+  transform: scale(0.98) translateY(0) !important;
+}
+
+/* Disabled State: Clean Glass Button instead of dull grey */
+[role="dialog"]:not([data-vk-mix-modal]) [class*="actions"] button:disabled:not([data-vk-mix-apply]),
+[role="dialog"]:not([data-vk-mix-modal]) [class*="actions"] button[class*="disabled"]:not([data-vk-mix-apply]),
+[role="dialog"]:not([data-vk-mix-modal]) [class*="actions"] button[aria-disabled="true"]:not([data-vk-mix-apply]),
+[role="dialog"]:not([data-vk-mix-modal]) button[type="submit"]:disabled:not([data-vk-mix-apply]),
+[role="dialog"]:not([data-vk-mix-modal]) .vkuiButton--mode-primary.vkuiButton--disabled:not([data-vk-mix-apply]),
+[role="dialog"]:not([data-vk-mix-modal]) [class*="Button--disabled"]:not([data-vk-mix-apply]),
+.vkuiModalCardBase:not([data-vk-mix-modal]) button:disabled:not([data-vk-mix-apply]),
+.vkuiModalCardBase:not([data-vk-mix-modal]) [class*="Button--disabled"]:not([data-vk-mix-apply]),
+.vkuiModalCardBase:not([data-vk-mix-modal]) [aria-disabled="true"]:not([data-vk-mix-apply]) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.38) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  opacity: 0.65 !important;
+}
+
+/* Inner text inside vkuiButton */
+[role="dialog"] [class*="Button__content"],
+[role="dialog"] [class*="Button__in"],
+.vkuiModalCardBase [class*="Button__content"],
+.vkuiModalCardBase [class*="Button__in"] {
+  color: inherit !important;
+}
+
+/* ==========================================================================
+   Headers, Dividers, Radio Buttons
+   ========================================================================== */
+/* Main title in modal header */
+[role="dialog"] [class*="ModalCardBase__header"],
+[role="dialog"] [class*="ModalPageHeader"],
+[role="dialog"] [class*="Header__content"],
+.box_title_wrap,
+.box_title {
+  color: #FFFFFF !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.2px !important;
+}
+
+/* Subheadings ("Ссылка на трек", "Ваше сообщение", etc.) */
+[role="dialog"] [class*="Subhead"],
+[role="dialog"] [class*="Header"],
+[role="dialog"] [class*="caption"],
+[role="dialog"] .vkuiSubhead,
+[role="dialog"] .vkuiHeader,
+[role="dialog"] h2,
+[role="dialog"] h3,
+[role="dialog"] h4 {
+  color: #9AA0B8 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.1px !important;
+}
+
+/* Dividers inside modal */
+[role="dialog"] [class*="Separator"],
+[role="dialog"] .vkuiSeparator,
+[role="dialog"] [class*="Spacing"],
+.box_title_wrap,
+.box_controls_wrap,
+.box_controls {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Radio Buttons ("В истории", "В личном сообщении") */
+[role="dialog"] .vkuiRadio,
+[role="dialog"] [class*="Radio"],
+[role="dialog"] input[type="radio"] {
+  accent-color: #0A84FF !important;
+  cursor: pointer !important;
+}
+
+[role="dialog"] .vkuiRadio__title,
+[role="dialog"] [class*="Radio__title"],
+[role="dialog"] .vkuiRadio__content,
+[role="dialog"] [class*="Radio__content"],
+[role="dialog"] label:has(input[type="radio"]),
+[role="dialog"] [class*="Radio"] label {
+  color: #FFFFFF !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+}
+
+/* ==========================================================================
+   VK MIX ("Настроить VK Микс") - iOS 18 LIQUID GLASS MODAL, CHIPS & ACTIONS
+   ========================================================================== */
+
+/* 1. Modal Card & Floating Dialog */
+[data-vk-mix-modal],
+.vkuiModalCard:has([data-vk-mix-chip]),
+.vkuiModalCard:has([data-vk-mix-apply]),
+[role="dialog"]:has([data-vk-mix-chip]),
+[role="dialog"]:has([data-vk-mix-apply]),
+.vkuiModalCardBase:has([data-vk-mix-chip]),
+[class*="ModalCard"]:has([data-vk-mix-chip]) {
+  background: linear-gradient(145deg, rgba(28, 30, 42, 0.92) 0%, rgba(16, 18, 26, 0.96) 100%) !important;
+  backdrop-filter: blur(40px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+  min-width: 440px !important;
+  max-width: 500px !important;
+  overflow: hidden !important;
+}
+
+[data-vk-mix-modal] .vkuiModalCardBase__container,
+[data-vk-mix-modal] [class*="ModalCardBase__container"],
+[data-vk-mix-modal] [class*="ModalCard__in"],
+[data-vk-mix-modal] .vkuiModalPage__content {
+  background: transparent !important;
+  padding: 22px 24px !important;
+}
+
+/* 2. Modal Header Title & Dismiss */
+[data-vk-mix-modal] [class*="ModalCardBase__header"],
+[data-vk-mix-modal] [class*="Header__content"],
+[data-vk-mix-modal] h2,
+[data-vk-mix-modal] h3 {
+  color: #FFFFFF !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px !important;
+}
+
+[data-vk-mix-modal] [data-vk-mix-dismiss],
+[data-vk-mix-modal] [class*="Dismiss"],
+[data-vk-mix-modal] button[aria-label*="Закрыть" i],
+[data-vk-mix-modal] button:has(svg[class*="dismiss"]),
+[data-vk-mix-modal] button:has(svg[class*="cancel"]) {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 50% !important;
+  color: #FFFFFF !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-vk-mix-modal] [data-vk-mix-dismiss]:hover,
+[data-vk-mix-modal] [class*="Dismiss"]:hover,
+[data-vk-mix-modal] button[aria-label*="Закрыть" i]:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  transform: scale(1.08) !important;
+}
+
+/* 3. Subheaders ("НАСТРОЕНИЕ", "УЗНАВАЕМОСТЬ", "ЯЗЫК") */
+[data-vk-mix-modal] .vkuiHeader,
+[data-vk-mix-modal] .vkuiSubhead,
+[data-vk-mix-modal] [class*="Subhead"],
+[data-vk-mix-modal] [class*="Header"],
+[data-vk-mix-modal] [class*="caption"],
+.vkuiModalPage .vkuiHeader,
+.vkuiModalPage .vkuiSubhead,
+[class*="ModalPage"] [class*="Header"] {
+  color: rgba(255, 255, 255, 0.52) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  margin-top: 14px !important;
+  margin-bottom: 8px !important;
+}
+
+/* 4. Row 1: Horizontal Carousel & Sleek Compact Scroll Arrow Buttons */
+[data-vk-mix-modal] .vkuiHorizontalScroll,
+[data-vk-mix-modal] [class*="HorizontalScroll"] {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+[data-vk-mix-modal] .vkuiHorizontalScroll__in,
+[data-vk-mix-modal] [class*="HorizontalScroll__in"] {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 4px 0 !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+}
+
+[data-vk-mix-modal] .vkuiHorizontalScroll__in::-webkit-scrollbar {
+  display: none !important;
+}
+
+[data-vk-mix-modal] .vkuiHorizontalScroll__in>* {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+/* Scroll Arrow Wrapper & Button: Compact 28px Liquid-Glass Circles */
+[data-vk-mix-modal] .vkuiHorizontalScroll__arrow,
+[data-vk-mix-modal] .vkuiHorizontalScroll__arrow--right,
+[data-vk-mix-modal] [class*="HorizontalScroll__arrow"],
+[data-vk-mix-scroll-arrow-wrap] {
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 44px !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  background: linear-gradient(90deg, transparent 0%, rgba(22, 26, 38, 0.92) 100%) !important;
+  z-index: 40 !important;
+}
+
+.vk-mix-scroll-arrow-right,
+[data-vk-mix-scroll-arrow-btn],
+[data-vk-mix-scroll-arrow],
+[data-vk-mix-modal] [class*="HorizontalScrollArrow"],
+[data-vk-mix-modal] [class*="ScrollArrow"],
+[data-vk-mix-modal] .vkuiHorizontalScrollArrow,
+[data-vk-mix-modal] .vkuiHorizontalScroll__arrow button,
+[data-vk-mix-modal] [class*="HorizontalScroll__arrow"] button {
+  position: absolute !important;
+  right: 2px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(26, 30, 44, 0.95) !important;
+  background-color: rgba(26, 30, 44, 0.95) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+  cursor: pointer !important;
+  z-index: 45 !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.vk-mix-scroll-arrow-right:hover,
+[data-vk-mix-scroll-arrow-btn]:hover,
+[data-vk-mix-scroll-arrow]:hover,
+[data-vk-mix-modal] [class*="HorizontalScrollArrow"]:hover,
+[data-vk-mix-modal] .vkuiHorizontalScrollArrow:hover {
+  background: rgba(45, 52, 75, 0.98) !important;
+  background-color: rgba(45, 52, 75, 0.98) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  transform: translateY(-50%) scale(1.1) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75), inset 0 1px 1.5px rgba(255, 255, 255, 0.4) !important;
+}
+
+.vk-mix-scroll-arrow-right:active,
+[data-vk-mix-scroll-arrow-btn]:active {
+  transform: translateY(-50%) scale(0.95) !important;
+}
+
+.vk-mix-scroll-arrow-right svg,
+[data-vk-mix-scroll-arrow-btn] svg,
+[data-vk-mix-scroll-arrow] svg,
+[data-vk-mix-modal] [class*="HorizontalScrollArrow"] svg,
+[data-vk-mix-modal] .vkuiHorizontalScrollArrow svg {
+  width: 14px !important;
+  height: 14px !important;
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  fill: none !important;
+  pointer-events: none !important;
+}
+
+/* 5. Rows 2 & 3: Symmetrical 3-Column Layout without Overlap (Arrows 2 & 3) */
+[data-vk-mix-modal] [class*="ButtonGroup"],
+[data-vk-mix-modal] [class*="SegmentedControl"],
+[data-vk-mix-modal] [class*="ChipsSelect"]:not([class*="HorizontalScroll"]) {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+[data-vk-mix-modal] [class*="ButtonGroup"]>*,
+[data-vk-mix-modal] [class*="SegmentedControl"]>*,
+[data-vk-mix-modal] [class*="ButtonGroup"] button,
+[data-vk-mix-modal] [class*="SegmentedControl"] button {
+  flex: 1 1 0px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+}
+
+/* 6. Liquid Glass Category Pills - Proportional & Compact (Never Oversized) */
+[data-vk-mix-chip],
+[data-vk-mix-modal] .vkuiChip,
+[data-vk-mix-modal] [class*="Chip"]:not([class*="__"]):not([class*="Group"]):not([class*="Select"]),
+[data-vk-mix-modal] [class*="SegmentedControlItem"],
+[data-vk-mix-modal] [class*="ButtonGroup"] button {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 12px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-radius: 9px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.12) !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  user-select: none !important;
+  margin: 0 !important;
+}
+
+/* Reset inner elements to prevent double padding or nested borders */
+[data-vk-mix-chip] *,
+[data-vk-mix-modal] [class*="ButtonGroup"] button * {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-overflow: ellipsis !important;
+  overflow: hidden !important;
+}
+
+/* Category Pills - Hover State */
+[data-vk-mix-chip]:hover,
+[data-vk-mix-modal] .vkuiChip:hover,
+[data-vk-mix-modal] [class*="Chip"]:not([class*="__"]):hover,
+[data-vk-mix-modal] [class*="SegmentedControlItem"]:hover,
+[data-vk-mix-modal] [class*="ButtonGroup"] button:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Category Pills - Active / Pressed State */
+[data-vk-mix-chip]:active,
+[data-vk-mix-modal] .vkuiChip:active,
+[data-vk-mix-modal] [class*="ButtonGroup"] button:active {
+  transform: scale(0.97) !important;
+}
+
+/* Category Pills - Selected State (Exact Glow & Tone matching Shuffle Active Button) */
+[data-vk-selected="true"],
+[data-vk-mix-chip][data-vk-selected="true"],
+[data-vk-mix-modal] [data-vk-selected="true"] {
+  color: #5bb3ff !important;
+  background: rgba(82, 169, 255, 0.22) !important;
+  background-color: rgba(82, 169, 255, 0.22) !important;
+  backdrop-filter: blur(14px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(190%) !important;
+  border: 1.5px solid rgba(91, 179, 255, 0.75) !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.4), inset 0 0 10px rgba(91, 179, 255, 0.35), 0 0 14px rgba(91, 179, 255, 0.55), 0 0 26px rgba(91, 179, 255, 0.25) !important;
+  text-shadow: 0 0 8px rgba(91, 179, 255, 0.65) !important;
+  font-weight: 600 !important;
+  transform: translateY(-1px) !important;
+}
+
+[data-vk-selected="true"] *,
+[data-vk-mix-chip][data-vk-selected="true"] *,
+[data-vk-mix-modal] [data-vk-selected="true"] * {
+  color: #5bb3ff !important;
+  fill: #5bb3ff !important;
+  text-shadow: 0 0 8px rgba(91, 179, 255, 0.65) !important;
+}
+
+[data-vk-selected="true"]:hover,
+[data-vk-mix-chip][data-vk-selected="true"]:hover,
+[data-vk-mix-modal] [data-vk-selected="true"]:hover {
+  background: rgba(82, 169, 255, 0.3) !important;
+  background-color: rgba(82, 169, 255, 0.3) !important;
+  border-color: rgba(91, 179, 255, 0.9) !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.5), inset 0 0 12px rgba(91, 179, 255, 0.45), 0 0 18px rgba(91, 179, 255, 0.7), 0 0 32px rgba(91, 179, 255, 0.35) !important;
+  text-shadow: 0 0 10px rgba(91, 179, 255, 0.8) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+}
+
+
+/* 7. Action Buttons Container */
+[data-vk-mix-modal] [class*="actions"],
+[data-vk-mix-modal] [class*="ModalCardBase__actions"],
+[data-vk-mix-modal] [class*="footer"] {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 20px !important;
+  padding: 0 !important;
+}
+
+/* "Применить" - Liquid Glass Primary Action Button */
+[data-vk-mix-apply],
+[data-vk-mix-modal] [class*="actions"] button:last-child,
+[data-vk-mix-modal] button[type="submit"],
+.vkuiModalCard:has([data-vk-mix-chip]) [class*="actions"] button:last-child,
+[role="dialog"]:has([data-vk-mix-chip]) [class*="actions"] button:last-child {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  padding: 0 20px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.88) 0%, rgba(0, 113, 227, 0.94) 100%) !important;
+  background-color: #0A84FF !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 16px rgba(10, 132, 255, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  opacity: 1 !important;
+}
+
+[data-vk-mix-apply]:hover:not(:disabled),
+[data-vk-mix-modal] [class*="actions"] button:last-child:hover:not(:disabled),
+[data-vk-mix-modal] button[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(36, 145, 255, 0.98) 0%, rgba(10, 132, 255, 1) 100%) !important;
+  box-shadow: 0 6px 20px rgba(10, 132, 255, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
+
+[data-vk-mix-apply]:active:not(:disabled),
+[data-vk-mix-modal] [class*="actions"] button:last-child:active:not(:disabled) {
+  transform: scale(0.97) !important;
+}
+
+/* "Применить" - Inactive / Disabled frosted glass state (never dull grey) */
+[data-vk-mix-apply]:disabled,
+[data-vk-mix-apply][class*="disabled"],
+[data-vk-mix-apply][aria-disabled="true"],
+[data-vk-mix-modal] [class*="actions"] button:last-child:disabled,
+[data-vk-mix-modal] [class*="actions"] button:last-child[class*="disabled"],
+[data-vk-mix-modal] [class*="actions"] button:last-child[aria-disabled="true"],
+[data-vk-mix-modal] button[type="submit"]:disabled {
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.35) 0%, rgba(0, 102, 220, 0.38) 100%) !important;
+  background-color: rgba(10, 132, 255, 0.35) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 3px 12px rgba(10, 132, 255, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+  opacity: 0.9 !important;
+  cursor: pointer !important;
+  transform: none !important;
+}
+
+/* "Сбросить" - Liquid Glass Reset Button */
+[data-vk-mix-reset],
+[data-vk-mix-modal] [class*="actions"] button:first-child:not(:last-child),
+.vkuiModalCard:has([data-vk-mix-chip]) [class*="actions"] button:first-child:not(:last-child) {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  padding: 0 16px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+[data-vk-mix-reset]:hover,
+[data-vk-mix-modal] [class*="actions"] button:first-child:not(:last-child):hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.18) !important;
+}
+
+/* ==========================================================================
+   UNIFIED iOS 18 "LIQUID GLASS" LYRICS MODAL
+   Unified Apple Control Center Frosted Glass Card Architecture:
+   - Single common container wrapping header, scrollable lyrics & player dock
+   - backdrop-filter: blur(40px) saturate(190%)
+   - background: rgba(26, 28, 38, 0.75)
+   - border: 1px solid rgba(255, 255, 255, 0.13)
+   - border-radius: 28px
+   - box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.2)
+   - Translucent internal accents: rgba(255, 255, 255, 0.08)
+   ========================================================================== */
+
+/* 1. Fullscreen Backdrop: Soft, light blurred dimming (NOT pitch black!) */
+[class*="vkit-saxXpp"]:has([role="dialog"]),
+[class*="vkit-saxXpp"]:has([class*="ModalBox"]),
+[class*="vkit-saxXpp"]:has([class*="ModalCard"]),
+[class*="vkit-saxXpp"]:has([class*="MusicLyrics"]),
+.AudioLyricsLayer,
+[class*="AudioLyricsLayer"]:not([class*="__"]),
+[class*="AudioLyrics_layer"]:not([class*="__"]) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(8px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(130%) !important;
+  z-index: 2000000 !important;
+  pointer-events: auto !important;
+  overflow: hidden !important;
+}
+
+/* Background masks */
+.AudioLyricsLayer__mask,
+.AudioLyricsLayer__backdrop,
+[class*="AudioLyricsLayer__mask"],
+[class*="AudioLyricsLayer__backdrop"],
+[class*="LyricsLayer__mask"],
+[class*="LyricsLayer__backdrop"] {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: transparent !important;
+  z-index: 1 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+#vk-unified-lyrics-backdrop {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* ALL intermediate wrappers between fullscreen root and the card must be completely transparent */
+[class*="vkit-saxXpp"] [class*="GQbrtG"],
+[class*="vkit-saxXpp"] [class*="wVxNKr"],
+[class*="vkit-saxXpp"] [class*="ZbJt7Z"],
+.GQbrtG,
+.wVxNKr {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* 2. The Unified Glassmorphism Card (iOS 18 Liquid Glass matching reference) */
+[data-testid="audio-lyrics-modal"],
+.vkitInternalModalBox:has([data-testid="audio_lyrics_player"]),
+.vkitInternalModalBox:has([data-testid*="lyrics"]),
+.vkitInternalModalBox:has([data-testid="audio-lyrics-header-title"]),
+.vkitInternalModalBox:has([class*="MusicLyrics"]),
+.vkitInternalModalBox:has([class*="MusicLyricsLayout"]),
+.vkitInternalModalBox:has([class*="MusicLyricsPlayer"]),
+.vkitInternalModalBox:has([class*="lyrics" i]),
+[class*="vkitInternalModalBox"]:has([class*="MusicLyrics"]),
+[class*="vkitInternalModalBox"]:has([data-testid*="lyrics"]),
+#vk-unified-lyrics-card,
+[data-testid="audio-lyrics-modal"],
+.AudioLyricsLayer__in,
+.AudioLyricsLayer__container,
+.AudioLyricsLayer__content_wrap,
+.AudioLyricsModal__in,
+.AudioLyricsModal__container,
+.audio_lyrics_wrap,
+.audio_lyrics_container,
+.AudioLyrics:not([class*="__"]):not([class*="Layer"]),
+.AudioLyricsModal:not([class*="__"]) {
+  width: 490px !important;
+  max-width: 90vw !important;
+  height: 640px !important;
+  max-height: 85vh !important;
+  min-height: 480px !important;
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  background: linear-gradient(180deg, rgba(20, 23, 34, 0.84) 0%, rgba(14, 16, 25, 0.90) 100%) !important;
+  background-color: rgba(16, 18, 28, 0.86) !important;
+  backdrop-filter: blur(50px) saturate(210%) contrast(105%) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(210%) contrast(105%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 1.5px rgba(255, 255, 255, 0.28) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  z-index: 2000005 !important;
+  padding: 0 !important;
+  padding-bottom: 0 !important;
+  pointer-events: auto !important;
+  transition: opacity 0.15s ease-out !important;
+  animation: none !important;
+}
+
+/* Transparent containers inside lyrics modal so glass shines through */
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyricsLayout"],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="content" i],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="lines" i],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="dM1sje"],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="styles__content"],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) ul,
+.vkitInternalModalBox:has([class*="MusicLyrics"]) li:not(#vk-lyrics-dock),
+.vkuiModalCardBase__container,
+.vkuiModalCardBase__content,
+.vkuiModalCardBase__body,
+.vkuiModalCardBase__header,
+.vkuiModalCardBase__actions,
+[class*="ModalCardBase__container"],
+[class*="ModalCardBase__content"],
+[class*="ModalCardBase__body"],
+[class*="ModalPage__content"],
+[class*="ModalPageHeader"],
+#vk-unified-lyrics-card>div:not([class*="Player"]):not([class*="player"]):not(.audio_lyrics_player):not(#vk-lyrics-dock):not([data-testid*="close"]):not(#vk-lyrics-close-btn):not([class*="YSXSSx"]),
+.AudioLyricsLayer__in>div:not([class*="Player"]):not([class*="player"]):not(.audio_lyrics_player):not(#vk-lyrics-dock):not([data-testid*="close"]):not(#vk-lyrics-close-btn):not([class*="YSXSSx"]),
+.audio_lyrics_wrap>div:not([class*="Player"]):not([class*="player"]):not(.audio_lyrics_player):not(#vk-lyrics-dock):not([data-testid*="close"]):not(#vk-lyrics-close-btn):not([class*="YSXSSx"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyricsLayout"],
+.vkitInternalModalBox:has([data-testid="audio_lyrics_player"]),
+[data-testid="audio-lyrics-modal"] {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+  width: 100% !important;
+  background: transparent !important;
+}
+
+/* Form inputs & textareas inside Modals (Share, Edit, etc.) */
+.vkuiModalCardBase input[type="text"],
+.vkuiModalCardBase textarea,
+.vkuiModalCardBase .vkuiCustomSelect,
+.vkuiModalCardBase .vkuiFormField,
+.vkuiModalCardBase .vkuiInput,
+.vkuiModalCardBase .vkuiTextarea,
+[class*="ModalCardBase"] input,
+[class*="ModalCardBase"] textarea,
+[class*="ModalCardBase"] [class*="FormField"] {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+.vkuiModalCardBase button[type="submit"],
+.vkuiModalCardBase .vkuiButton--mode-primary,
+[class*="ModalCardBase"] button[type="submit"],
+[class*="ModalCardBase"] .vkuiButton--mode-primary {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(15px) !important;
+  color: #FFFFFF !important;
+  border-radius: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+.vkuiModalCardBase button[type="submit"]:hover,
+.vkuiModalCardBase .vkuiButton--mode-primary:hover,
+[class*="ModalCardBase"] button[type="submit"]:hover,
+[class*="ModalCardBase"] .vkuiButton--mode-primary:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+}
+
+/* ==========================================================================
+   LYRICS MODAL: HEADER, CLOSE BUTTON & ARTIST TAGS
+   ========================================================================== */
+.vkitInternalModalBox:has([class*="MusicLyrics"]) header,
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyricsLayout"]>div:first-child,
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="header" i],
+[class*="AudioLyrics"] [class*="Header"],
+[class*="AudioLyricsModal"] [class*="Header"],
+[class*="Lyrics"] [class*="Header"],
+[class*="AudioLyrics_header"],
+[class*="AudioLyrics__header"],
+.audio_lyrics_header,
+.audio_lyrics_title_wrap,
+#vk-unified-lyrics-card .audio_lyrics_header {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 20px 64px 12px 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+
+/* Cover art in lyrics header */
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="vkitInternalImage"],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) img[class*="EKdd32"],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyricsLayout"]>div:first-child img,
+.audio_lyrics_header img,
+[class*="AudioLyrics__header"] img {
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  min-height: 52px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  object-fit: cover !important;
+  margin: 0 !important;
+}
+
+/* Title and explicit badge */
+.vkitInternalModalBox:has([class*="MusicLyrics"]) h2,
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="vkit-ewZ0L2"],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyrics"] h2,
+[class*="MusicLyricsLayout"] h2,
+[class*="AudioLyrics"] [class*="Title"],
+[class*="Lyrics_title"],
+.audio_lyrics_header .title,
+[class*="AudioLyrics__title"] {
+  color: #FFFFFF !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.3 !important;
+}
+
+/* Explicit badge */
+.vkitInternalModalBox:has([class*="MusicLyrics"]) svg.vkuiIcon--error_circle_fill_gray_12,
+[class*="MusicLyrics"] svg.vkuiIcon--error_circle_fill_gray_12 {
+  opacity: 0.8 !important;
+  vertical-align: middle !important;
+  margin-left: 4px !important;
+}
+
+/* Artist tag pills in header (matching iOS reference image) */
+.vkitInternalModalBox:has([class*="MusicLyrics"]) a[class*="vkit-b0dQw7"],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyrics"] a,
+[class*="MusicLyricsLayout"] a,
+[class*="AudioLyrics"] [class*="Artist"] a,
+[class*="AudioLyrics"] [class*="artist"] a,
+[class*="AudioLyrics"] [class*="Authors"] a,
+[class*="Lyrics_artist"] a,
+[class*="AudioLyrics__header"] a {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  padding: 2px 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  margin-right: 5px !important;
+  margin-top: 4px !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.vkitInternalModalBox:has([class*="MusicLyrics"]) a[class*="vkit-b0dQw7"]:hover,
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyrics"] a:hover,
+[class*="MusicLyricsLayout"] a:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+/* Circular Close Button (X) pinned to top-right corner of lyrics modal */
+#vk-unified-lyrics-card #vk-lyrics-close-btn,
+#vk-unified-lyrics-card [class*="YSXSSx"],
+#vk-unified-lyrics-card [data-testid="lyrics_modal_close_button"],
+.vkitInternalModalBox:has([data-testid*="lyrics"]) [class*="YSXSSx"],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="YSXSSx"],
+.vkitInternalModalBox #vk-lyrics-close-btn,
+[data-testid="audio-lyrics-modal"] [class*="YSXSSx"],
+[data-testid="audio-lyrics-modal"] [data-testid="lyrics_modal_close_button"],
+[data-testid="audio-lyrics-modal"] #vk-lyrics-close-btn,
+[data-testid="lyrics_modal_close_button"],
+#vk-lyrics-close-btn {
+  position: absolute !important;
+  top: 18px !important;
+  right: 18px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(25px) saturate(190%) contrast(110%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(190%) contrast(110%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2),
+    0 8px 20px rgba(0, 0, 0, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 100010 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease !important;
+}
+
+#vk-unified-lyrics-card #vk-lyrics-close-btn:hover,
+#vk-unified-lyrics-card [class*="YSXSSx"]:hover,
+#vk-unified-lyrics-card [data-testid="lyrics_modal_close_button"]:hover,
+.vkitInternalModalBox:has([data-testid*="lyrics"]) [class*="YSXSSx"]:hover,
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="YSXSSx"]:hover,
+.vkitInternalModalBox #vk-lyrics-close-btn:hover,
+[data-testid="audio-lyrics-modal"] [class*="YSXSSx"]:hover,
+[data-testid="audio-lyrics-modal"] [data-testid="lyrics_modal_close_button"]:hover,
+[data-testid="lyrics_modal_close_button"]:hover,
+#vk-lyrics-close-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.16) 100%) !important;
+  background-color: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.25),
+    0 10px 24px rgba(0, 0, 0, 0.45) !important;
+  transform: scale(1.08) !important;
+}
+
+/* Remove any pseudo-elements on the close button that could tint it dark */
+#vk-unified-lyrics-card #vk-lyrics-close-btn::before,
+#vk-unified-lyrics-card #vk-lyrics-close-btn::after,
+#vk-unified-lyrics-card [class*="YSXSSx"]::before,
+#vk-unified-lyrics-card [class*="YSXSSx"]::after,
+[data-testid="audio-lyrics-modal"] [class*="YSXSSx"]::before,
+[data-testid="audio-lyrics-modal"] [class*="YSXSSx"]::after,
+[data-testid="lyrics_modal_close_button"]::before,
+[data-testid="lyrics_modal_close_button"]::after {
+  display: none !important;
+  content: none !important;
+  background: transparent !important;
+}
+
+#vk-unified-lyrics-card #vk-lyrics-close-btn svg,
+#vk-unified-lyrics-card [class*="YSXSSx"] svg,
+.vkitInternalModalBox:has([data-testid*="lyrics"]) [class*="YSXSSx"] svg,
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="YSXSSx"] svg,
+[data-testid="audio-lyrics-modal"] [class*="YSXSSx"] svg,
+[data-testid="audio-lyrics-modal"] [data-testid="lyrics_modal_close_button"] svg,
+.vkitInternalModalBox #vk-lyrics-close-btn svg,
+#vk-lyrics-close-btn svg,
+.vk-lyrics-custom-cross {
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  width: 16px !important;
+  height: 16px !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+
+#vk-unified-lyrics-card #vk-lyrics-close-btn svg *,
+#vk-unified-lyrics-card [class*="YSXSSx"] svg *,
+.vkitInternalModalBox:has([data-testid*="lyrics"]) [class*="YSXSSx"] svg *,
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="YSXSSx"] svg *,
+[data-testid="audio-lyrics-modal"] [class*="YSXSSx"] svg *,
+[data-testid="audio-lyrics-modal"] [data-testid="lyrics_modal_close_button"] svg *,
+.vkitInternalModalBox #vk-lyrics-close-btn svg *,
+#vk-lyrics-close-btn svg *,
+.vk-lyrics-custom-cross * {
+  fill: #FFFFFF !important;
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* Hide screen-reader text inside lyrics close button */
+[data-testid="audio-lyrics-modal"] [class*="YSXSSx"] span,
+[data-testid="lyrics_modal_close_button"] span {
+  display: none !important;
+}
+
+/* ==========================================================================
+   LYRICS MODAL: SCROLLABLE TEXT LINES
+   ========================================================================== */
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyricsLayout__content"],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="lines" i],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="lyrics_text" i],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="content" i]>div[class*="content"],
+[class*="MusicLyricsLayout__content"],
+[class*="AudioLyrics"] [class*="Content"],
+[class*="AudioLyrics"] [class*="content"],
+[class*="AudioLyrics"] [class*="Body"],
+[class*="AudioLyrics"] [class*="body"],
+[class*="AudioLyrics"] [class*="Text"],
+[class*="AudioLyrics"] [class*="text"],
+[class*="Lyrics"] [class*="Content"],
+.vkitInternalModalBox [class*="styles__content"],
+#vk-unified-lyrics-card [class*="styles__content"],
+[data-testid="audio-lyrics-modal"] [class*="styles__content"],
+[class*="styles__content--"],
+[class*="MusicLyricsLayout__content"],
+[class*="Lyrics"] [class*="content"],
+[class*="AudioLyrics__text"],
+[class*="AudioLyrics_text"],
+.audio_lyrics_content,
+.audio_lyrics_text {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 12px 24px 84px 24px !important;
+  margin: 0 !important;
+  margin-bottom: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent !important;
+}
+
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyricsLayout__content"]::-webkit-scrollbar,
+[class*="MusicLyricsLayout__content"]::-webkit-scrollbar {
+  width: 5px !important;
+}
+
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyricsLayout__content"]::-webkit-scrollbar-track,
+[class*="MusicLyricsLayout__content"]::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyricsLayout__content"]::-webkit-scrollbar-thumb,
+[class*="MusicLyricsLayout__content"]::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 4px !important;
+}
+
+/* Inactive lyrics text lines (matching reference image) */
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyrics"] p:not([class*="active" i]):not([class*="current" i]),
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyricsLayout"] p:not([class*="active" i]):not([class*="current" i]),
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyrics"] span:not([class*="active" i]):not([class*="current" i]):not([class*="vkit"]):not([class*="pill"]):not([class*="tag"]):not([class*="badge"]),
+[class*="MusicLyricsLayout"] p:not([class*="active" i]):not([class*="current" i]),
+[class*="MusicLyricsLayout"] span:not([class*="active" i]):not([class*="current" i]):not([class*="vkit"]):not([class*="pill"]):not([class*="tag"]):not([class*="badge"]),
+[class*="Lyrics_line"],
+[class*="AudioLyrics_line"],
+[class*="AudioLyricsText_line"],
+.audio_lyrics_line {
+  color: rgba(255, 255, 255, 0.52) !important;
+  font-size: 17.5px !important;
+  line-height: 1.45 !important;
+  font-weight: 600 !important;
+  margin: 14px 0 !important;
+  margin-bottom: 14px !important;
+  transition: color 0.25s ease !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+}
+
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyrics"] p:not([class*="active" i]):hover,
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="MusicLyricsLayout"] p:not([class*="active" i]):hover,
+[class*="MusicLyricsLayout"] p:not([class*="active" i]):hover,
+[class*="Lyrics_line"]:hover,
+.audio_lyrics_line:hover {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Active current lyrics text line (bold pure white matching reference image) */
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="active" i],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="current" i],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="highlight" i],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) p[class*="active" i],
+.vkitInternalModalBox:has([class*="MusicLyrics"]) span[class*="active" i],
+[class*="MusicLyrics"] [class*="active" i],
+[class*="MusicLyrics"] [class*="current" i],
+[class*="MusicLyricsLayout"] [class*="active" i],
+[class*="MusicLyricsLayout"] [class*="current" i],
+[class*="Lyrics_line--active"],
+[class*="Lyrics_line--current"],
+[class*="AudioLyrics_line--active"],
+[class*="AudioLyrics_line--current"],
+.audio_lyrics_line.current {
+  color: #FFFFFF !important;
+  font-size: 21px !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px !important;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.25) !important;
+  margin: 16px 0 !important;
+  margin-bottom: 16px !important;
+  opacity: 1 !important;
+}
+
+/* Empty state / placeholder ("У этого трека пока нет текста") */
+.vkitInternalModalBox:has([class*="MusicLyrics"]) [class*="Empty"],
+[class*="MusicLyrics"] [class*="empty" i],
+[class*="AudioLyrics"] [class*="Empty"],
+[class*="AudioLyricsModal"] [class*="Empty"],
+[class*="Lyrics_empty"],
+[class*="AudioLyrics__empty"],
+.vkuiPlaceholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 15px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  min-height: 180px !important;
+  background: transparent !important;
+}
+
+/* ==========================================================================
+   LYRICS MODAL: INTEGRATED BOTTOM PLAYBACK CONTROL DOCK
+   Translucent floating pill island inside the bottom of the card
+   ========================================================================== */
+[data-testid="audio_lyrics_player"],
+.audio_lyrics_player,
+#vk-unified-lyrics-card [data-testid="audio_lyrics_player"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  padding: 0 16px 16px 16px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  z-index: 10 !important;
+  pointer-events: auto !important;
+}
+
+[data-testid="audio_lyrics_player"] li,
+[data-testid="audio_lyrics_player"] li>div {
+  background: transparent !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  list-style: none !important;
+}
+
+/* The actual floating pill island */
+#vk-lyrics-dock,
+[data-testid="audio_lyrics_player"] .C8aBd2,
+.audio_lyrics_player .C8aBd2 {
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 6px 18px rgba(0, 0, 0, 0.25) !important;
+  width: 100% !important;
+  height: 60px !important;
+  min-height: 60px !important;
+  max-height: 60px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+
+/* Hide VK's empty spacer gap */
+[data-testid="audio_lyrics_player"] [class*="vkit-S4nqJ8"] {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 1. Track Progress Bar (Scrubber Line) on Left */
+[data-testid="audio_lyrics_progress_bar"] {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 130px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+[data-testid="audio_lyrics_progress_bar"] [class*="vkit-VPuXG4"] {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 100% !important;
+  height: 4px !important;
+  border-radius: 2px !important;
+  overflow: hidden !important;
+  transition: height 0.15s ease !important;
+}
+
+[data-testid="audio_lyrics_progress_bar"]:hover [class*="vkit-VPuXG4"] {
+  height: 6px !important;
+}
+
+/* Ensure role="slider" has full 100% height inside the 4px track wrapper */
+[data-testid="audio_lyrics_progress_bar"] [role="slider"],
+[data-testid="audio_lyrics_progress_bar"] [class*="vkit-yeJH45"] {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+/* Gray background rail */
+[data-testid="audio_lyrics_progress_bar"] [class*="vkit-VPuXG4"]:first-child [class*="vkit-jsKPUN"],
+[data-testid="audio_lyrics_progress_bar"] [class*="1mNpRo"],
+[data-testid="audio_lyrics_progress_bar"] [class*="S6LppA"] {
+  background: rgba(255, 255, 255, 0.22) !important;
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 2px !important;
+}
+
+/* Solid white filled progress line */
+[data-testid="audio_lyrics_progress_bar"] [class*="ss1XxS"],
+#vk-lyrics-progress-fill {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  height: 100% !important;
+  border-radius: 2px !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.5) !important;
+  z-index: 2 !important;
+}
+
+/* Hide secondary buffer slider */
+[data-testid="audio_lyrics_progress_bar"] [class*="Zeb8Jf"] {
+  display: none !important;
+}
+
+/* 2. Time Badge Capsule (0:25) */
+[data-testid="audio_lyrics_progress_time"],
+[class*="MusicLyricsPlayer__timeWrapper"] {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#vk-lyrics-time-pill,
+[data-testid="audio_lyrics_progress_time"] h4,
+[class*="MusicLyricsPlayer__timeWrapper"] h4 {
+  background: rgba(255, 255, 255, 0.09) !important;
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+  border-radius: 14px !important;
+  padding: 3px 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  letter-spacing: 0.3px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+
+/* 3. Playback Controls Container [⏮ ▶ ⏭] */
+[data-testid="audioplayerplaybackcontrols"] {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 110px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+[data-testid="audioplayerplaybackcontrols"] .vkui-padding-inline {
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+
+[data-testid="audioplayerplaybackcontrols"] button {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transition: transform 0.15s ease !important;
+}
+
+[data-testid="audioplayerplaybackcontrols"] button:hover {
+  transform: scale(1.08) !important;
+}
+
+/* Backward button (⏮) */
+[data-testid="audio-player-controls-backward-button"] {
+  position: static !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  opacity: 0.9 !important;
+}
+
+[data-testid="audio-player-controls-backward-button"] svg {
+  fill: #FFFFFF !important;
+  color: #FFFFFF !important;
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* Play/Pause state button: Solid White Circle (~36px) matching Apple Music */
+#vk-lyrics-dock [data-testid="audio-player-controls-state-button"],
+[data-testid="audio-player-controls-state-button"] {
+  position: static !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+  border-radius: 50% !important;
+  background: #111319 !important;
+  background-color: #111319 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 1 !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transition: transform 0.15s ease !important;
+}
+
+#vk-lyrics-dock [data-testid="audio-player-controls-state-button"]:hover,
+[data-testid="audio-player-controls-state-button"]:hover {
+  transform: scale(1.08) !important;
+}
+
+#vk-lyrics-dock [data-testid="audio-player-controls-state-button"]:active,
+[data-testid="audio-player-controls-state-button"]:active {
+  transform: scale(0.96) !important;
+}
+
+/* For VK's circle cutout icons (play_circle_28 / pause_circle_28):
+   The SVG itself IS the white circle (36px), and the black button background shines through the cutout hole */
+#vk-lyrics-dock [data-testid="audio-player-controls-state-button"] svg,
+[data-testid="audio-player-controls-state-button"] svg {
+  fill: #FFFFFF !important;
+  color: #FFFFFF !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 1 !important;
+}
+
+#vk-lyrics-dock [data-testid="audio-player-controls-state-button"] svg path,
+[data-testid="audio-player-controls-state-button"] svg path {
+  fill: #FFFFFF !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* Fallback: if a bare non-circle icon is rendered, button is white circle, icon is black */
+#vk-lyrics-dock [data-testid="audio-player-controls-state-button"]:has(svg:not([class*="circle"])),
+[data-testid="audio-player-controls-state-button"]:has(svg:not([class*="circle"])) {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+
+#vk-lyrics-dock [data-testid="audio-player-controls-state-button"]:has(svg:not([class*="circle"])) svg,
+#vk-lyrics-dock [data-testid="audio-player-controls-state-button"]:has(svg:not([class*="circle"])) svg path,
+[data-testid="audio-player-controls-state-button"]:has(svg:not([class*="circle"])) svg,
+[data-testid="audio-player-controls-state-button"]:has(svg:not([class*="circle"])) svg path {
+  fill: #111319 !important;
+  color: #111319 !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+}
+
+
+/* Forward button (⏭) */
+[data-testid="audio-player-controls-forward-button"] {
+  position: static !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  opacity: 0.9 !important;
+}
+
+[data-testid="audio-player-controls-forward-button"] svg {
+  fill: #FFFFFF !important;
+  color: #FFFFFF !important;
+  width: 22px !important;
+  height: 22px !important;
+}
+
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-radius: 4px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* ==========================================================================
+   GENIUS LYRICS & KARAOKE (LIQUID GLASS INTEGRATION)
+   ========================================================================== */
+
+/* Top bar: Tabs & Font controls */
+.vk-lyrics-top-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 4px 20px 8px 20px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  z-index: 25 !important;
+  user-select: none !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  position: relative !important;
+}
+
+.vk-lyrics-tabs {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 0 0 auto !important;
+}
+
+#vk-tab-original,
+.vk-lyrics-tab {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+  max-width: max-content !important;
+  cursor: pointer !important;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
+  outline: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+
+#vk-tab-original span,
+.vk-lyrics-tab span {
+  display: inline-block !important;
+  color: inherit !important;
+  pointer-events: none !important;
+}
+
+#vk-tab-original:not(.active):hover,
+.vk-lyrics-tab:not(.active):hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+#vk-tab-original.active,
+.vk-lyrics-tab.active,
+.vk-lyrics-tab[data-active="true"] {
+  background: rgba(30, 85, 175, 0.32) !important;
+  background-color: rgba(30, 85, 175, 0.32) !important;
+  color: #5bb3ff !important;
+  border: 1px solid #4599FF !important;
+  border-color: #4599FF !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 14px rgba(69, 153, 255, 0.55), inset 0 0 6px rgba(69, 153, 255, 0.3) !important;
+}
+
+#vk-tab-original.active span,
+.vk-lyrics-tab.active span {
+  color: #5bb3ff !important;
+}
+
+#vk-tab-original.active:hover,
+#vk-tab-original.active:focus,
+#vk-tab-original.active:active,
+.vk-lyrics-tab.active:hover,
+.vk-lyrics-tab.active:focus,
+.vk-lyrics-tab.active:active {
+  background: rgba(30, 85, 175, 0.42) !important;
+  background-color: rgba(30, 85, 175, 0.42) !important;
+  color: #5bb3ff !important;
+  border-color: #4599FF !important;
+}
+
+.vk-lyrics-split-tab {
+  display: inline-flex !important;
+  align-items: center !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  margin: 0 !important;
+}
+
+.vk-lyrics-split-tab:hover {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.vk-lyrics-split-tab.active {
+  border: 1px solid #ffd600 !important;
+  border-color: #ffd600 !important;
+  background: rgba(255, 214, 0, 0.16) !important;
+  box-shadow: 0 0 14px rgba(255, 214, 0, 0.45), inset 0 0 6px rgba(255, 214, 0, 0.22) !important;
+}
+
+.vk-lyrics-split-tab .vk-tab-genius {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 13px 0 15px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  line-height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  outline: none !important;
+  margin: 0 !important;
+}
+
+.vk-lyrics-split-tab.active .vk-tab-genius {
+  background: transparent !important;
+  color: #ffd84d !important;
+  font-weight: 600 !important;
+}
+
+.vk-lyrics-split-tab.active .vk-tab-genius span {
+  color: #ffd84d !important;
+}
+
+.vk-lyrics-split-tab.active:hover .vk-tab-genius,
+.vk-lyrics-split-tab.active .vk-tab-genius:hover {
+  background: transparent !important;
+  color: #ffd84d !important;
+}
+
+.vk-tab-sync {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: none !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-size: 13px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  line-height: 28px !important;
+  padding: 0 11px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  outline: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+.vk-tab-sync:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.vk-tab-sync[data-active="true"] {
+  color: #ffd84d !important;
+  background: rgba(255, 216, 77, 0.16) !important;
+  text-shadow: 0 0 10px rgba(255, 216, 77, 0.6) !important;
+}
+
+.vk-tab-sync[data-active="false"] {
+  color: rgba(255, 255, 255, 0.35) !important;
+  background: transparent !important;
+  text-decoration: none !important;
+}
+
+.vk-lyrics-split-tab.active .vk-tab-sync {
+  border-left-color: rgba(255, 214, 0, 0.25) !important;
+  background: rgba(0, 0, 0, 0.18) !important;
+}
+
+.vk-lyrics-split-tab.active .vk-tab-sync[data-active="true"] {
+  color: #ffd84d !important;
+  background: rgba(255, 216, 77, 0.25) !important;
+  text-shadow: 0 0 8px rgba(255, 216, 77, 0.6) !important;
+  border-left-color: rgba(255, 214, 0, 0.35) !important;
+}
+
+.vk-lyrics-split-tab.active .vk-tab-sync[data-active="false"] {
+  color: rgba(255, 255, 255, 0.4) !important;
+  background: rgba(0, 0, 0, 0.18) !important;
+  text-shadow: none !important;
+  border-left-color: rgba(255, 214, 0, 0.25) !important;
+}
+
+.vk-lyrics-font-ctrls {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  padding: 0 7px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+}
+
+.vk-font-btn {
+  appearance: none !important;
+  border: none !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  padding: 4px 6px !important;
+  border-radius: 6px !important;
+  transition: all 0.15s ease !important;
+  outline: none !important;
+}
+
+.vk-font-btn:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+
+.vk-font-val {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  min-width: 28px !important;
+  text-align: center !important;
+}
+
+/* Panel & Lyrics content */
+#vk-genius-panel {
+  display: none;
+  position: relative !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 8px 24px 84px 24px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  --vk-genius-font-size: 15px;
+  --vk-genius-accent: #5bb3ff;
+}
+
+/* Hide native lyrics lines only when Genius is active */
+#vk-unified-lyrics-card.vk-genius-active [class*="styles__content"],
+#vk-unified-lyrics-card.vk-genius-active [class*="MusicLyricsLayout__content"],
+#vk-unified-lyrics-card.vk-genius-active [class*="Content"]:not(#vk-genius-content),
+#vk-unified-lyrics-card.vk-genius-active [class*="content"]:not(#vk-genius-content) {
+  display: none !important;
+}
+
+.vk-genius-canvas {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  border-radius: 16px !important;
+  opacity: 0.35 !important;
+}
+
+.vk-genius-lyrics {
+  position: relative !important;
+  z-index: 1 !important;
+  white-space: normal !important;
+  line-height: 1.85 !important;
+  margin: 0 !important;
+  font-size: var(--vk-genius-font-size, 15px) !important;
+}
+
+.vk-lyric-line {
+  display: block !important;
+  white-space: pre-wrap !important;
+  min-height: unset !important;
+  line-height: 1.4 !important;
+  padding: 6px 12px !important;
+  margin: 3px 0 !important;
+  border-radius: 12px !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  box-sizing: border-box !important;
+}
+
+.vk-genius-lyrics.following .vk-lyric-line {
+  color: rgba(255, 255, 255, 0.42) !important;
+}
+
+.vk-genius-lyrics.following .vk-lyric-line.active {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  background: rgba(var(--vk-genius-accent-rgb, 91, 179, 255), 0.16) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1.5px solid rgba(var(--vk-genius-accent-rgb, 91, 179, 255), 0.70) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 22px rgba(var(--vk-genius-accent-rgb, 91, 179, 255), 0.50), inset 0 1px 1.5px rgba(255, 255, 255, 0.45) !important;
+  text-shadow: 0 0 12px rgba(var(--vk-genius-accent-rgb, 91, 179, 255), 0.65) !important;
+  transform: scale(1.02) !important;
+}
+
+.vk-annotation-group {
+  background: rgba(91, 179, 255, 0.12) !important;
+  border-left: 3px solid #5bb3ff !important;
+  border-radius: 0 8px 8px 0 !important;
+  margin: 6px 0 !important;
+  padding: 3px 6px !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+.vk-annotation-group:hover {
+  background: rgba(91, 179, 255, 0.22) !important;
+}
+
+.vk-annotated-inline {
+  background: rgba(91, 179, 255, 0.16) !important;
+  border-bottom: 2px solid #5bb3ff !important;
+  border-radius: 3px !important;
+  cursor: pointer !important;
+  padding: 1px 4px !important;
+  transition: background 0.15s ease !important;
+}
+
+.vk-annotated-inline:hover {
+  background: rgba(91, 179, 255, 0.32) !important;
+}
+
+.vk-annotation-box {
+  position: relative !important;
+  z-index: 3 !important;
+  display: block !important;
+  margin: 10px 0 14px !important;
+  padding: 14px 16px !important;
+  background: rgba(20, 24, 38, 0.88) !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-left: 3.5px solid #5bb3ff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  color: #e5e9f0 !important;
+  animation: vkGeniusPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes vkGeniusPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vk-annotation-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 8px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #5bb3ff !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.4px !important;
+}
+
+.vk-annotation-close {
+  appearance: none !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  font-size: 12px !important;
+  transition: all 0.15s ease !important;
+}
+
+.vk-annotation-close:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.vk-annotation-content {
+  color: #f0f3f8 !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+.vk-genius-source {
+  position: relative !important;
+  z-index: 1 !important;
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  margin-top: 18px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.vk-genius-sync-badge {
+  color: rgba(255, 255, 255, 0.65) !important;
+  font-size: 11px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+.vk-genius-status {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  min-height: 240px !important;
+  padding: 32px 16px !important;
+  text-align: center !important;
+}
+
+.vk-genius-status p {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.vk-genius-status .vk-detail {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+  max-width: 320px !important;
+}
+
+.vk-genius-spinner {
+  width: 26px !important;
+  height: 26px !important;
+  border: 2.5px solid rgba(255, 255, 255, 0.18) !important;
+  border-top-color: #5bb3ff !important;
+  border-radius: 50% !important;
+  animation: vkGeniusSpin 0.75s linear infinite !important;
+}
+
+@keyframes vkGeniusSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vk-genius-search-link {
+  display: inline-block !important;
+  border-radius: 20px !important;
+  padding: 7px 16px !important;
+  background: rgba(91, 179, 255, 0.18) !important;
+  border: 1px solid rgba(91, 179, 255, 0.35) !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.vk-genius-search-link:hover {
+  background: rgba(91, 179, 255, 0.28) !important;
+  box-shadow: 0 0 14px rgba(91, 179, 255, 0.4) !important;
+}
+
+/* All Top-Level Modal & Popout Containers */
+[class*="vkit-saxXpp"]:has([role="dialog"]),
+[class*="vkit-saxXpp"]:has([class*="ModalBox"]),
+[class*="vkit-saxXpp"]:has([class*="ModalCard"]),
+[class*="vkit-saxXpp"]:has([class*="MusicLyrics"]),
+.vkuiAppRoot__modal,
+.vkuiAppRoot__popout,
+[class*="AppRoot__modal"],
+[class*="AppRoot__popout"],
+.vkuiModalRoot,
+.vkuiPopoutRoot,
+.vkuiModalRoot__viewport,
+.vkuiPopoutWrapper,
+[class*="ModalRoot"],
+[class*="PopoutRoot"],
+[class*="PopoutWrapper"],
+#box_layer_wrap,
+#box_layer,
+.box_layer_wrap,
+.box_layer,
+[class*="AudioLyricsLayer"],
+.AudioLyricsLayer {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2000000 !important;
+  pointer-events: auto !important;
+}
+
+/* Modal Boxes and Cards */
+.vkitInternalModalBox,
+[class*="InternalModalBox"],
+.vkitModal__root,
+[class*="Modal__root"],
+div[role="dialog"],
+div[aria-modal="true"],
+.vkuiModalPage,
+.vkuiModalCard,
+.vkuiModalCardBase,
+.box_layout,
+.popup_box_container,
+[class*="ModalPage"],
+[class*="ModalCard"],
+[data-vk-mix-modal="true"] {
+  position: relative !important;
+  z-index: 2000005 !important;
+}
+
+.vkuiPopoutWrapper__overlay,
+[class*="PopoutWrapper__overlay"],
+.vkuiModalRoot__overlay,
+[class*="ModalRoot__overlay"],
+#box_layer_bg,
+.box_layer_bg,
+[class*="ModalRoot"] [class*="overlay" i] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1999990 !important;
+}
+
+#vk-unified-lyrics-card {
+  z-index: 2000008 !important;
+}
+
+.vk-lyrics-modal-aura {
+  position: fixed !important;
+  pointer-events: none !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: blur(85px) saturate(180%) !important;
+  opacity: 0.20 !important;
+  border-radius: 44px !important;
+  will-change: transform, opacity !important;
+  transition: transform 0.2s ease-out, opacity 0.2s ease-out !important;
+  z-index: 1999900 !important;
+}
+
+.vk-lyrics-modal-aura[data-paused="true"] {
+  opacity: 0.08 !important;
+  transform: scale(0.97) !important;
+}
